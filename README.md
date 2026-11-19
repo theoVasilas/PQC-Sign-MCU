@@ -12,6 +12,7 @@ external/PQClean/
 tests/
   host/signatures/main.c    Shared desktop correctness smoke tests
   host/benchmark/main.c     Windows host timing benchmark
+  common/benchmarks.[ch]    Benchmark timer, measurements, and statistics
   common/signature_api.h    Maps the selected PQClean API to the test runner
   common/helper.[ch]        Hex output helper for the original demo
   host/falcon512/main.c     Original Falcon-512 demo (not the default runner)

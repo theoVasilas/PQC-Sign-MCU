@@ -60,7 +60,8 @@ endif
 COMMON_OBJECTS := $(addprefix $(BUILD_DIR)/common_,$(addsuffix .o,$(COMMON_NAMES)))
 TEST_OBJECT := $(BUILD_DIR)/test_main.o
 BENCH_OBJECT := $(BUILD_DIR)/benchmark_main.o
-OBJECTS := $(ALGORITHM_OBJECTS) $(COMMON_OBJECTS) $(TEST_OBJECT) $(BENCH_OBJECT)
+BENCH_HELPER_OBJECT := $(BUILD_DIR)/benchmark_helpers.o
+OBJECTS := $(ALGORITHM_OBJECTS) $(COMMON_OBJECTS) $(TEST_OBJECT) $(BENCH_OBJECT) $(BENCH_HELPER_OBJECT)
 LIBRARY := $(BUILD_DIR)/lib$(ALGORITHM)_clean.a
 TARGET := $(BUILD_DIR)/signature_test$(EXEEXT)
 BENCH_TARGET := $(BUILD_DIR)/signature_benchmark$(EXEEXT)
@@ -90,8 +91,8 @@ $(addprefix test-,$(SUPPORTED)):
 $(TARGET): $(TEST_OBJECT) $(LIBRARY) $(COMMON_OBJECTS)
 	$(CC) $(LDFLAGS) $(TEST_OBJECT) $(LIBRARY) $(COMMON_OBJECTS) $(LDLIBS) -o $@
 
-$(BENCH_TARGET): $(BENCH_OBJECT) $(LIBRARY) $(COMMON_OBJECTS)
-	$(CC) $(LDFLAGS) $(BENCH_OBJECT) $(LIBRARY) $(COMMON_OBJECTS) $(LDLIBS) -o $@
+$(BENCH_TARGET): $(BENCH_OBJECT) $(BENCH_HELPER_OBJECT) $(LIBRARY) $(COMMON_OBJECTS)
+	$(CC) $(LDFLAGS) $(BENCH_OBJECT) $(BENCH_HELPER_OBJECT) $(LIBRARY) $(COMMON_OBJECTS) $(LDLIBS) -o $@
 
 # Applications supply SHAKE/SHA-2 and platform randomness separately.
 $(LIBRARY): $(ALGORITHM_OBJECTS)
@@ -114,6 +115,9 @@ $(TEST_OBJECT): tests/host/signatures/main.c | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(INCLUDES) $(TEST_DEFINES) $(CFLAGS) -MMD -MP -c $< -o $@
 
 $(BENCH_OBJECT): tests/host/benchmark/main.c | $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) $(INCLUDES) $(TEST_DEFINES) $(CFLAGS) -MMD -MP -c $< -o $@
+
+$(BENCH_HELPER_OBJECT): tests/common/benchmarks.c | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(INCLUDES) $(TEST_DEFINES) $(CFLAGS) -MMD -MP -c $< -o $@
 
 clean:

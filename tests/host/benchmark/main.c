@@ -1,43 +1,28 @@
+//////////////////////////////////////////////////////
+//        Read arguments
+//              ↓
+// Set up timer, memory, and message
+//              ↓
+//Run warmups and discard their results
+//              ↓
+//Repeatedly generate keys → sign → verify
+//              ↓
+// Write CSV and print statistics
+//              ↓
+//     Free memory and exit
+/////////////////////////////////////////////////////
 /* Windows host latency benchmark. stdout is CSV; stderr is the run summary. */
-#ifndef _WIN32
-#error "This benchmark uses Windows QueryPerformanceCounter; build with MinGW-w64."
-#endif
-
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "benchmarks.h"
 #include "signature_api.h"
 
 // macros for retrieving the implementation name from the build system. The build system
 #define STRINGIFY_INNER(x) #x
 #define STRINGIFY(x) STRINGIFY_INNER(x)
-
-static uint8_t public_key[TEST_PUBLICKEY_BYTES];
-static uint8_t secret_key[TEST_SECRETKEY_BYTES];
-static uint8_t signature[TEST_SIGNATURE_BYTES];
-static double ticks_per_us;
-
-// The sample struct holds the measured latencies and signature size for a single iteration in miliseconds
-typedef struct {
-    double keygen_us;
-    double sign_us;
-    double verify_us;
-    size_t signature_bytes;
-} sample;
-
-static LONGLONG timestamp(void)
-{
-    LARGE_INTEGER counter;
-    if (!QueryPerformanceCounter(&counter)) { //Windows high-resolution performance counter
-        fputs("FAIL: QueryPerformanceCounter\n", stderr);
-        exit(EXIT_FAILURE);
-    }
-    return counter.QuadPart;
-}
 
 /* Parse bounded decimal integers, rejecting signs, whitespace and overflow. */
 static int parse_number(const char *text, size_t maximum, size_t *result)
@@ -60,71 +45,10 @@ static int parse_number(const char *text, size_t maximum, size_t *result)
     return 1;
 }
 
-static int measure(const uint8_t *message, size_t message_bytes, sample *out)
-{
-    LONGLONG start, end;
-    int status;
-    size_t signature_bytes = 0;
-
-    /* Each iteration signs with a fresh key and verifies its new signature.
-     * Return checks and all output are outside the timed intervals.
-     * Platform randomness requested inside PQClean is included in latency. */
-    start = timestamp();
-    status = test_keypair(public_key, secret_key);
-    end = timestamp();
-    if (status != 0) {
-        fputs("FAIL: key generation\n", stderr);
-        return 0;
-    }
-    out->keygen_us = (double)(end - start) / ticks_per_us;
-
-    start = timestamp();
-    status = test_sign(signature, &signature_bytes, message, message_bytes,
-                       secret_key);
-    end = timestamp();
-    if (status != 0 || signature_bytes == 0 || signature_bytes > sizeof signature) {
-        fputs("FAIL: signing or invalid signature length\n", stderr);
-        return 0;
-    }
-    out->sign_us = (double)(end - start) / ticks_per_us;
-    out->signature_bytes = signature_bytes;
-
-    start = timestamp();
-    status = test_verify(signature, signature_bytes, message, message_bytes,
-                         public_key);
-    end = timestamp();
-    if (status != 0) {
-        fputs("FAIL: valid signature rejected\n", stderr);
-        return 0;
-    }
-    out->verify_us = (double)(end - start) / ticks_per_us;
-    return 1;
-}
-
-static int compare_double(const void *left, const void *right)
-{
-    double a = *(const double *)left;
-    double b = *(const double *)right;
-    return (a > b) - (a < b);
-}
-
-static void summarize(const char *operation, double *values, size_t count)
-{
-    double total = 0;
-    for (size_t i = 0; i < count; ++i) {
-        total += values[i];
-    }
-    qsort(values, count, sizeof *values, compare_double);
-    double median = count % 2 ? values[count / 2]
-        : (values[count / 2 - 1] + values[count / 2]) / 2;
-    fprintf(stderr, "%-8s %12.3f %12.3f %12.3f %12.3f\n", operation,
-            values[0], median, total / (double)count, values[count - 1]);
-}
-
 int main(int argc, char **argv)
 {
     size_t iterations = 100, message_bytes = 32, warmup = 3;
-    LARGE_INTEGER frequency;
+    int64_t frequency_hz;
     FILE *csv = stdout;
 
     if (argc == 2 && strcmp(argv[1], "--help") == 0) {
@@ -144,14 +68,12 @@ int main(int argc, char **argv)
         fputs("Invalid arguments. Use --help for usage.\n", stderr);
         return EXIT_FAILURE;
     }
-    if (!QueryPerformanceFrequency(&frequency) || frequency.QuadPart <= 0) {
-        fputs("FAIL: QueryPerformanceFrequency\n", stderr);
+    if (!benchmark_init(&frequency_hz)) {
         return EXIT_FAILURE;
     }
-    ticks_per_us = (double)frequency.QuadPart / 1000000.0;
 
     uint8_t *message = malloc(message_bytes ? message_bytes : 1);
-    sample *samples = calloc(iterations, sizeof *samples);
+    benchmark_sample *samples = calloc(iterations, sizeof *samples);
     double *values = malloc(iterations * sizeof *values);
     if (!message || !samples || !values) {
         fputs("FAIL: allocation\n", stderr);
@@ -179,20 +101,20 @@ int main(int argc, char **argv)
             "Iterations=%zu; message_bytes=%zu; warmup=%zu; QPC_Hz=%lld\n"
             "Public key=%zu bytes; secret key=%zu bytes; signature capacity=%zu bytes\n",
             TEST_NAME, __VERSION__, sizeof(void *) * 8, STRINGIFY(TEST_PREFIX),
-            iterations, message_bytes, warmup, (long long)frequency.QuadPart,
-            sizeof public_key, sizeof secret_key, sizeof signature);
+            iterations, message_bytes, warmup, (long long)frequency_hz,
+            (size_t)TEST_PUBLICKEY_BYTES, (size_t)TEST_SECRETKEY_BYTES, (size_t)TEST_SIGNATURE_BYTES);
 
     int result = EXIT_FAILURE;
-    sample discarded;
+    benchmark_sample discarded;
     fputs("Warming up...\n", stderr);
     for (size_t i = 0; i < warmup; ++i) {
-        if (!measure(message, message_bytes, &discarded)) {
+        if (!benchmark_measure(message, message_bytes, &discarded)) {
             goto done;
         }
     }
     fputs("Measuring...\n", stderr);
     for (size_t i = 0; i < iterations; ++i) {
-        if (!measure(message, message_bytes, &samples[i])) {
+        if (!benchmark_measure(message, message_bytes, &samples[i])) {
             goto done;
         }
     }
@@ -203,7 +125,7 @@ int main(int argc, char **argv)
     for (size_t i = 0; i < iterations; ++i) {
         fprintf(csv, "%s,%zu,%zu,%zu,%zu,%zu,%zu,%.3f,%.3f,%.3f\n",
                 STRINGIFY(TEST_PREFIX), i + 1, message_bytes,
-                sizeof public_key, sizeof secret_key, sizeof signature,
+                (size_t)TEST_PUBLICKEY_BYTES, (size_t)TEST_SECRETKEY_BYTES, (size_t)TEST_SIGNATURE_BYTES,
                 samples[i].signature_bytes, samples[i].keygen_us,
                 samples[i].sign_us, samples[i].verify_us);
     }
@@ -214,20 +136,23 @@ int main(int argc, char **argv)
     fprintf(stderr, "Times in microseconds (us); warmup excluded.\n"
             "%-8s %12s %12s %12s %12s\n", "Operation", "Min", "Median", "Mean", "Max");
     for (size_t i = 0; i < iterations; ++i) values[i] = samples[i].keygen_us;
-    summarize("keygen", values, iterations);
+    benchmark_summarize("keygen", values, iterations);
     for (size_t i = 0; i < iterations; ++i) values[i] = samples[i].sign_us;
-    summarize("sign", values, iterations);
+    benchmark_summarize("sign", values, iterations);
     for (size_t i = 0; i < iterations; ++i) values[i] = samples[i].verify_us;
-    summarize("verify", values, iterations);
+    benchmark_summarize("verify", values, iterations);
     result = EXIT_SUCCESS;
 
-done:
+done: // in case of early exit, still free memory and close CSV
+
     if (csv != stdout && fclose(csv) != 0) {
         fputs("FAIL: closing CSV\n", stderr);
         result = EXIT_FAILURE;
     }
+
     free(message);
     free(samples);
     free(values);
+
     return result;
 }

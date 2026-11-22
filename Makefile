@@ -59,15 +59,11 @@ COMMON_NAMES += fips202
 endif
 COMMON_OBJECTS := $(addprefix $(BUILD_DIR)/common_,$(addsuffix .o,$(COMMON_NAMES)))
 TEST_OBJECT := $(BUILD_DIR)/test_main.o
-BENCH_OBJECT := $(BUILD_DIR)/benchmark_main.o
-BENCH_HELPER_OBJECT := $(BUILD_DIR)/benchmark_helpers.o
-OBJECTS := $(ALGORITHM_OBJECTS) $(COMMON_OBJECTS) $(TEST_OBJECT) $(BENCH_OBJECT) $(BENCH_HELPER_OBJECT)
+BENCH_OBJECTS := $(BUILD_DIR)/benchmark_main.o $(BUILD_DIR)/benchmark_helpers.o
+OBJECTS := $(ALGORITHM_OBJECTS) $(COMMON_OBJECTS) $(TEST_OBJECT) $(BENCH_OBJECTS)
 LIBRARY := $(BUILD_DIR)/lib$(ALGORITHM)_clean.a
 TARGET := $(BUILD_DIR)/signature_test$(EXEEXT)
 BENCH_TARGET := $(BUILD_DIR)/signature_benchmark$(EXEEXT)
-ITERATIONS ?= 100
-MESSAGE_BYTES ?= 32
-WARMUP ?= 3
 INCLUDES := -I$(ALGORITHM_DIR) -I$(COMMON_DIR) -Itests/common
 TEST_DEFINES := -DTEST_PREFIX=$(PREFIX_$(ALGORITHM))
 
@@ -78,7 +74,7 @@ test: $(TARGET)
 	./$(TARGET)
 benchmark-build: $(BENCH_TARGET)
 benchmark: $(BENCH_TARGET)
-	./$(BENCH_TARGET) $(ITERATIONS) $(MESSAGE_BYTES) $(WARMUP)
+	./$(BENCH_TARGET)
 list:
 	@echo $(SUPPORTED)
 
@@ -91,8 +87,8 @@ $(addprefix test-,$(SUPPORTED)):
 $(TARGET): $(TEST_OBJECT) $(LIBRARY) $(COMMON_OBJECTS)
 	$(CC) $(LDFLAGS) $(TEST_OBJECT) $(LIBRARY) $(COMMON_OBJECTS) $(LDLIBS) -o $@
 
-$(BENCH_TARGET): $(BENCH_OBJECT) $(BENCH_HELPER_OBJECT) $(LIBRARY) $(COMMON_OBJECTS)
-	$(CC) $(LDFLAGS) $(BENCH_OBJECT) $(BENCH_HELPER_OBJECT) $(LIBRARY) $(COMMON_OBJECTS) $(LDLIBS) -o $@
+$(BENCH_TARGET): $(BENCH_OBJECTS) $(LIBRARY) $(COMMON_OBJECTS)
+	$(CC) $(LDFLAGS) $(BENCH_OBJECTS) $(LIBRARY) $(COMMON_OBJECTS) $(LDLIBS) -o $@
 
 # Applications supply SHAKE/SHA-2 and platform randomness separately.
 $(LIBRARY): $(ALGORITHM_OBJECTS)
@@ -114,11 +110,11 @@ $(BUILD_DIR)/common_%.o: $(COMMON_DIR)/%.c | $(BUILD_DIR)
 $(TEST_OBJECT): tests/host/signatures/main.c | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(INCLUDES) $(TEST_DEFINES) $(CFLAGS) -MMD -MP -c $< -o $@
 
-$(BENCH_OBJECT): tests/host/benchmark/main.c | $(BUILD_DIR)
+$(BUILD_DIR)/benchmark_main.o: tests/host/benchmark/main.c | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(INCLUDES) $(TEST_DEFINES) $(CFLAGS) -MMD -MP -c $< -o $@
 
-$(BENCH_HELPER_OBJECT): tests/common/benchmarks.c | $(BUILD_DIR)
-	$(CC) $(CPPFLAGS) $(INCLUDES) $(TEST_DEFINES) $(CFLAGS) -MMD -MP -c $< -o $@
+$(BUILD_DIR)/benchmark_helpers.o: tests/common/benchmarks.c | $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) $(INCLUDES) $(TEST_DEFINES) -DBENCH_ALGORITHM=\"$(ALGORITHM)\" $(CFLAGS) -MMD -MP -c $< -o $@
 
 clean:
 ifeq ($(OS),Windows_NT)

@@ -1,7 +1,8 @@
 # PQC-Sign-MCU
 
-Desktop tests for PQClean signature implementations, with a future
-NUCLEO-H753ZI / STM32CubeIDE target. Board integration is deferred.
+Step 3: correctness tests and baseline benchmarks for PQClean signature
+implementations on a general-purpose Windows 11 computer. The NUCLEO-H753ZI /
+STM32CubeIDE target is a later phase.
 
 ## Layout
 
@@ -12,11 +13,12 @@ external/PQClean/
 tests/
   host/signatures/main.c    Shared desktop correctness smoke tests
   host/benchmark/main.c     Windows host timing benchmark
-  common/benchmarks.[ch]    Benchmark timer, measurements, and statistics
+  common/benchmarks.[ch]    Benchmark timer and measurements
   common/signature_api.h    Maps the selected PQClean API to the test runner
   common/helper.[ch]        Hex output helper for the original demo
   host/falcon512/main.c     Original Falcon-512 demo (not the default runner)
 build/host/<algorithm>/     Generated objects, archive, and executable
+results/host/<algorithm>/   Timestamped benchmark CSV files
 Makefile                    Selects one algorithm and its dependencies
 ```
 
@@ -85,76 +87,55 @@ be overridden on the make command line. Clean the selected variant before
 changing its compiler or flags. Avoid running concurrent builds of the same
 variant into the same directory.
 
-## Windows 11 host benchmark
+## Step 3: Windows 11 host baseline
 
-The separate benchmark measures key generation, detached signing, and valid
-signature verification with Windows `QueryPerformanceCounter`. Microsoft
-documents this timer in [Acquiring high-resolution time stamps](https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps).
-It uses the same selected PQClean implementation and compiler flags as the tests.
-It currently requires Windows and MinGW-w64; the correctness tests remain portable.
+Run one implementation at a time. The current runner records key generation,
+detached signing, and valid-signature verification in microseconds using Windows
+`QueryPerformanceCounter`, plus public/secret key and actual signature sizes.
 
-From PowerShell, with GCC and Make on PATH:
-
-```powershell
-mingw32-make benchmark ALGORITHM=falcon-512 ITERATIONS=100 MESSAGE_BYTES=32 WARMUP=3
-```
-
-Defaults are 100 measured iterations, a 32-byte message, and 3 warmup iterations.
-For slow SPHINCS+ variants, start with `ITERATIONS=3 WARMUP=1`.
-Each iteration generates a fresh key, signs the message, and verifies the resulting
-signature. Warmup performs the same operations but is excluded from results.
-All return codes and signature lengths are checked. A failure returns a nonzero
-exit status; no timing CSV is emitted for an incomplete run.
-
-For a clean CSV file, build first and use the executable's output-file argument:
+From PowerShell in the repository root, add the installed MSYS2 tools to the
+current terminal's PATH, then build and run:
 
 ```powershell
+$env:Path = "C:\msys64\ucrt64\bin;$env:Path"
 mingw32-make benchmark-build ALGORITHM=falcon-512
-.\build\host\falcon-512\signature_benchmark.exe 100 32 3 build/host/falcon-512/benchmark.csv
+.\build\host\falcon-512\signature_benchmark.exe
 ```
 
-Arguments are `[iterations [message_bytes [warmup [output.csv]]]]`.
-Use `--help` for limits. Empty messages (`message_bytes=0`) and zero warmup are
-supported. Output directories must already exist; an existing output file is
-overwritten. Without a filename, CSV goes to stdout. Summaries and diagnostics go
-to stderr. Avoid redirecting `make benchmark` into CSV: Make also prints commands.
-An output-file argument avoids PowerShell-dependent redirection encodings.
+There are no runtime arguments. Every run uses **100 measured iterations** and
+**3 warmup iterations per payload**, for **32, 128, 256, and 512-byte messages**.
+These are synthetic message sizes; this benchmark does not send TCP/UDP traffic.
+`mingw32-make benchmark ALGORITHM=ml-dsa-44` builds and runs directly.
 
-CSV contains one row per measured iteration: implementation namespace, iteration,
-message bytes, public/secret key bytes, signature capacity, actual signature bytes,
-and `keygen_us`, `sign_us`, `verify_us`. The stderr summary reports min, median,
-mean, and max in microseconds, plus compiler version, process bitness and QPC
-frequency. Actual Falcon signature sizes can vary; capacity is not actual length.
-No secret key contents are printed.
+Each run creates a new CSV with **400 rows** under `results/host/<algorithm>/`, e.g.
+`benchmark_falcon-512_20261119_153045_123_0.csv`. The filename uses local date/time
+(including milliseconds) and a suffix for collisions. Earlier files are never
+overwritten. The output path is printed to stderr. Run from the repository root.
+The results directory is created automatically. These raw CSVs are kept separate
+from build files for later analysis with Python.
 
-Timing surrounds only each PQClean API call; memory allocation, result checks,
-statistics, and file/terminal output are outside the measured intervals. Samples
-are buffered and written after all measurements. Latencies include randomness
-obtained inside PQClean, timer overhead, and any Windows scheduling delays. Timer
-overhead is not subtracted. These are elapsed times, not CPU cycles. This runner
-measures latency and key/signature sizes; it does not measure peak RAM or MCU Flash.
+Each iteration generates fresh keys, signs, and verifies. Warmup is discarded.
+Raw samples are written after measurement; there is no statistics/reporting layer.
+The `keygen_us`, `sign_us`, and `verify_us` columns include randomness requested
+inside PQClean, timer overhead and Windows scheduling delays.
 
-For comparisons, use the same message length, iteration/warmup counts, compiler,
-flags, CPU and Windows power settings. Record those settings, the date, and the
-project and PQClean commit IDs alongside the CSV. Close busy background programs
-and run without the debugger. Keep raw samples and repeat runs to assess variation;
-a small smoke run is not a final performance result. Clean the selected variant
-before changing compiler flags, since Make does not track flag changes.
+Keep compiler flags and power settings consistent. Record CPU,
+compiler version, flags and project/PQClean revisions alongside
+results. Run without the debugger. Clean the variant before changing flags.
 
-If Make reports `readdir .: Invalid argument` in a path containing Greek characters,
-use a Command Prompt and switch to the Windows short path before building:
+Still required for Step 3: define and measure RAM usage, host code footprint,
+and energy consumption. The runner does not measure these yet. For the host,
+record code footprint as such; do not label executable file size as MCU Flash.
+MCU Flash measurement belongs to the later board phase.
 
-```bat
-set "PATH=C:\msys64\ucrt64\bin;%PATH%"
-for %I in (.) do @cd /d %~sI
-mingw32-make benchmark-build ALGORITHM=falcon-512
+If Make fails with `readdir .: Invalid argument` in the Greek directory path,
+use this PowerShell command after setting PATH as above:
+
+```powershell
+cmd /c 'for %I in (.) do @cd /d "%~sI" && mingw32-make benchmark ALGORITHM=falcon-512'
 ```
 
-Run this from the project directory in an interactive Command Prompt (use `%%I`
-inside a batch file). This needs Windows short names enabled; otherwise use a
-checkout under an ASCII-only directory. If you previously built before the tests
-moved to `tests/host/`, run `mingw32-make clean ALGORITHM=falcon-512` once to remove
-dependency files referencing the old test path.
+This requires Windows short names; otherwise use a checkout in an ASCII-only path.
 
 ## Test coverage
 

@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 
 /* Latencies in microseconds and actual signature length for one iteration. */
 typedef struct {
@@ -12,14 +13,17 @@ typedef struct {
     size_t signature_bytes;
 } benchmark_sample;
 
+
 /* Initialize the Windows timer before measuring; return 1 on success, 0 on failure. */
 int benchmark_init(int64_t *frequency_hz);
 
+
 /* Generate a fresh key, sign, and verify; return 1 on success, 0 on failure. */
 int benchmark_measure(const uint8_t *message, size_t message_bytes,
-                      benchmark_sample *out);
+                      benchmark_sample *sample);
 
-/* Sort values in place and print min/median/mean/max to stderr. count must be > 0. */
-void benchmark_summarize(const char *operation, double *values, size_t count);
+
+/* Create a new dated CSV under results/host/<algorithm>; never overwrite a run. */
+FILE *benchmark_open_csv(void);
 
 #endif

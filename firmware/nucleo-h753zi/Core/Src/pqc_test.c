@@ -1,11 +1,11 @@
 #include <stdio.h>
 
 #include "main.h"
-#include "api.h"
+#include "signature_api.h"
 #include "pqc_test.h"
 
 /*
- * Λειτουργική δοκιμή της ML-DSA-44:
+ * Λειτουργική δοκιμή του σχήματος που επιλέχθηκε στο CMake:
  * 1. Δημιουργεί ένα ζεύγος δημόσιου και μυστικού κλειδιού.
  * 2. Υπογράφει ένα δοκιμαστικό μήνυμα με το μυστικό κλειδί.
  * 3. Επαληθεύει την υπογραφή με το δημόσιο κλειδί.
@@ -19,9 +19,9 @@
 
 void pqc_test(void)
 {
-    static uint8_t public_key[PQCLEAN_MLDSA44_CLEAN_CRYPTO_PUBLICKEYBYTES];
-    static uint8_t secret_key[PQCLEAN_MLDSA44_CLEAN_CRYPTO_SECRETKEYBYTES];
-    static uint8_t signature[PQCLEAN_MLDSA44_CLEAN_CRYPTO_BYTES];
+    static uint8_t public_key[TEST_PUBLICKEY_BYTES];
+    static uint8_t secret_key[TEST_SECRETKEY_BYTES];
+    static uint8_t signature[TEST_SIGNATURE_BYTES];
 
     const uint8_t message[] = "Hello from STM32!";
     size_t signature_length = 0;
@@ -54,7 +54,7 @@ void pqc_test(void)
 
     printf("Core clock: %lu Hz\r\n", (unsigned long)SystemCoreClock);
 
-    printf("ML-DSA-44: key generation...\r\n");
+    printf("%s: key generation...\r\n", TEST_NAME);
 
     /* Generate a key pair -----------------------------------------------*/
     
@@ -62,7 +62,7 @@ void pqc_test(void)
     __DSB();
     __ISB();
     start_cycles = DWT->CYCCNT;
-    result = PQCLEAN_MLDSA44_CLEAN_crypto_sign_keypair( public_key, secret_key);
+    result = test_keypair( public_key, secret_key);
     __DSB();
     __ISB();
     keygen_cycles = DWT->CYCCNT - start_cycles;
@@ -78,7 +78,7 @@ void pqc_test(void)
     printf("Keygen: %lu cycles, %lu us\r\n", (unsigned long)keygen_cycles, (unsigned long)keygen_us);
     printf("Signing...\r\n");
 
-    result = PQCLEAN_MLDSA44_CLEAN_crypto_sign_signature(
+    result = test_sign(
         signature, 
         &signature_length,
         message, 
@@ -95,7 +95,7 @@ void pqc_test(void)
 
     /* Verify the signature --------------------------------------------*/
 
-    result = PQCLEAN_MLDSA44_CLEAN_crypto_sign_verify(
+    result = test_verify(
         signature, 
         signature_length,
         message, 
@@ -113,7 +113,7 @@ void pqc_test(void)
     /* A modified signature must be rejected. --------------------------*/
     signature[0] ^= 1;
 
-    result = PQCLEAN_MLDSA44_CLEAN_crypto_sign_verify(
+    result = test_verify(
         signature, 
         signature_length,
         message, 

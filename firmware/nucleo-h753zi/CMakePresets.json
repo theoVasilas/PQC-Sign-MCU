@@ -1,38 +1,607 @@
 {
-    "version": 3,
-    "configurePresets": [
-        {
-            "name": "default",
-            "hidden": true,
-            "generator": "Ninja",
-            "binaryDir": "${sourceDir}/build/${presetName}",
-		    "toolchainFile": "${sourceDir}/cmake/gcc-arm-none-eabi.cmake",
-            "cacheVariables": {
-            }
-        },
-        {
-            "name": "Debug",
-            "inherits": "default",
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug"
-            }
-        },
-        {
-            "name": "Release",
-            "inherits": "default",
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
-            }
-        }
-    ],
-    "buildPresets": [
-        {
-            "name": "Debug",
-            "configurePreset": "Debug"
-        },
-        {
-            "name": "Release",
-            "configurePreset": "Release"
-        }
-    ]
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "default",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/gcc-arm-none-eabi.cmake",
+      "cacheVariables": {}
+    },
+    {
+      "name": "Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "ml-dsa-44-debug",
+      "displayName": "ML-DSA-44 / Debug",
+      "description": "NUCLEO-H753ZI: ml-dsa-44, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "ml-dsa-44"
+      }
+    },
+    {
+      "name": "ml-dsa-44-release",
+      "displayName": "ML-DSA-44 / Release",
+      "description": "NUCLEO-H753ZI: ml-dsa-44, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "ml-dsa-44"
+      }
+    },
+    {
+      "name": "ml-dsa-65-debug",
+      "displayName": "ML-DSA-65 / Debug",
+      "description": "NUCLEO-H753ZI: ml-dsa-65, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "ml-dsa-65"
+      }
+    },
+    {
+      "name": "ml-dsa-65-release",
+      "displayName": "ML-DSA-65 / Release",
+      "description": "NUCLEO-H753ZI: ml-dsa-65, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "ml-dsa-65"
+      }
+    },
+    {
+      "name": "ml-dsa-87-debug",
+      "displayName": "ML-DSA-87 / Debug",
+      "description": "NUCLEO-H753ZI: ml-dsa-87, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "ml-dsa-87"
+      }
+    },
+    {
+      "name": "ml-dsa-87-release",
+      "displayName": "ML-DSA-87 / Release",
+      "description": "NUCLEO-H753ZI: ml-dsa-87, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "ml-dsa-87"
+      }
+    },
+    {
+      "name": "falcon-512-debug",
+      "displayName": "Falcon-512 / Debug",
+      "description": "NUCLEO-H753ZI: falcon-512, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "falcon-512"
+      }
+    },
+    {
+      "name": "falcon-512-release",
+      "displayName": "Falcon-512 / Release",
+      "description": "NUCLEO-H753ZI: falcon-512, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "falcon-512"
+      }
+    },
+    {
+      "name": "falcon-1024-debug",
+      "displayName": "Falcon-1024 / Debug",
+      "description": "NUCLEO-H753ZI: falcon-1024, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "falcon-1024"
+      }
+    },
+    {
+      "name": "falcon-1024-release",
+      "displayName": "Falcon-1024 / Release",
+      "description": "NUCLEO-H753ZI: falcon-1024, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "falcon-1024"
+      }
+    },
+    {
+      "name": "falcon-padded-512-debug",
+      "displayName": "Falcon-padded-512 / Debug",
+      "description": "NUCLEO-H753ZI: falcon-padded-512, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "falcon-padded-512"
+      }
+    },
+    {
+      "name": "falcon-padded-512-release",
+      "displayName": "Falcon-padded-512 / Release",
+      "description": "NUCLEO-H753ZI: falcon-padded-512, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "falcon-padded-512"
+      }
+    },
+    {
+      "name": "falcon-padded-1024-debug",
+      "displayName": "Falcon-padded-1024 / Debug",
+      "description": "NUCLEO-H753ZI: falcon-padded-1024, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "falcon-padded-1024"
+      }
+    },
+    {
+      "name": "falcon-padded-1024-release",
+      "displayName": "Falcon-padded-1024 / Release",
+      "description": "NUCLEO-H753ZI: falcon-padded-1024, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "falcon-padded-1024"
+      }
+    },
+    {
+      "name": "sphincs-sha2-128f-simple-debug",
+      "displayName": "SPHINCS+-sha2-128f-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-128f-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-sha2-128f-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-128f-simple-release",
+      "displayName": "SPHINCS+-sha2-128f-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-128f-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-sha2-128f-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-128s-simple-debug",
+      "displayName": "SPHINCS+-sha2-128s-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-128s-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-sha2-128s-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-128s-simple-release",
+      "displayName": "SPHINCS+-sha2-128s-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-128s-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-sha2-128s-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-192f-simple-debug",
+      "displayName": "SPHINCS+-sha2-192f-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-192f-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-sha2-192f-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-192f-simple-release",
+      "displayName": "SPHINCS+-sha2-192f-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-192f-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-sha2-192f-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-192s-simple-debug",
+      "displayName": "SPHINCS+-sha2-192s-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-192s-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-sha2-192s-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-192s-simple-release",
+      "displayName": "SPHINCS+-sha2-192s-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-192s-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-sha2-192s-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-256f-simple-debug",
+      "displayName": "SPHINCS+-sha2-256f-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-256f-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-sha2-256f-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-256f-simple-release",
+      "displayName": "SPHINCS+-sha2-256f-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-256f-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-sha2-256f-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-256s-simple-debug",
+      "displayName": "SPHINCS+-sha2-256s-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-256s-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-sha2-256s-simple"
+      }
+    },
+    {
+      "name": "sphincs-sha2-256s-simple-release",
+      "displayName": "SPHINCS+-sha2-256s-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-sha2-256s-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-sha2-256s-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-128f-simple-debug",
+      "displayName": "SPHINCS+-shake-128f-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-shake-128f-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-shake-128f-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-128f-simple-release",
+      "displayName": "SPHINCS+-shake-128f-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-shake-128f-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-shake-128f-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-128s-simple-debug",
+      "displayName": "SPHINCS+-shake-128s-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-shake-128s-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-shake-128s-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-128s-simple-release",
+      "displayName": "SPHINCS+-shake-128s-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-shake-128s-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-shake-128s-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-192f-simple-debug",
+      "displayName": "SPHINCS+-shake-192f-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-shake-192f-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-shake-192f-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-192f-simple-release",
+      "displayName": "SPHINCS+-shake-192f-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-shake-192f-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-shake-192f-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-192s-simple-debug",
+      "displayName": "SPHINCS+-shake-192s-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-shake-192s-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-shake-192s-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-192s-simple-release",
+      "displayName": "SPHINCS+-shake-192s-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-shake-192s-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-shake-192s-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-256f-simple-debug",
+      "displayName": "SPHINCS+-shake-256f-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-shake-256f-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-shake-256f-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-256f-simple-release",
+      "displayName": "SPHINCS+-shake-256f-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-shake-256f-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-shake-256f-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-256s-simple-debug",
+      "displayName": "SPHINCS+-shake-256s-simple / Debug",
+      "description": "NUCLEO-H753ZI: sphincs-shake-256s-simple, Debug; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_ALGORITHM": "sphincs-shake-256s-simple"
+      }
+    },
+    {
+      "name": "sphincs-shake-256s-simple-release",
+      "displayName": "SPHINCS+-shake-256s-simple / Release",
+      "description": "NUCLEO-H753ZI: sphincs-shake-256s-simple, Release; build and board validation required.",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_ALGORITHM": "sphincs-shake-256s-simple"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "Debug",
+      "configurePreset": "Debug"
+    },
+    {
+      "name": "Release",
+      "configurePreset": "Release"
+    },
+    {
+      "name": "ml-dsa-44-debug",
+      "displayName": "ML-DSA-44 / Debug",
+      "configurePreset": "ml-dsa-44-debug"
+    },
+    {
+      "name": "ml-dsa-44-release",
+      "displayName": "ML-DSA-44 / Release",
+      "configurePreset": "ml-dsa-44-release"
+    },
+    {
+      "name": "ml-dsa-65-debug",
+      "displayName": "ML-DSA-65 / Debug",
+      "configurePreset": "ml-dsa-65-debug"
+    },
+    {
+      "name": "ml-dsa-65-release",
+      "displayName": "ML-DSA-65 / Release",
+      "configurePreset": "ml-dsa-65-release"
+    },
+    {
+      "name": "ml-dsa-87-debug",
+      "displayName": "ML-DSA-87 / Debug",
+      "configurePreset": "ml-dsa-87-debug"
+    },
+    {
+      "name": "ml-dsa-87-release",
+      "displayName": "ML-DSA-87 / Release",
+      "configurePreset": "ml-dsa-87-release"
+    },
+    {
+      "name": "falcon-512-debug",
+      "displayName": "Falcon-512 / Debug",
+      "configurePreset": "falcon-512-debug"
+    },
+    {
+      "name": "falcon-512-release",
+      "displayName": "Falcon-512 / Release",
+      "configurePreset": "falcon-512-release"
+    },
+    {
+      "name": "falcon-1024-debug",
+      "displayName": "Falcon-1024 / Debug",
+      "configurePreset": "falcon-1024-debug"
+    },
+    {
+      "name": "falcon-1024-release",
+      "displayName": "Falcon-1024 / Release",
+      "configurePreset": "falcon-1024-release"
+    },
+    {
+      "name": "falcon-padded-512-debug",
+      "displayName": "Falcon-padded-512 / Debug",
+      "configurePreset": "falcon-padded-512-debug"
+    },
+    {
+      "name": "falcon-padded-512-release",
+      "displayName": "Falcon-padded-512 / Release",
+      "configurePreset": "falcon-padded-512-release"
+    },
+    {
+      "name": "falcon-padded-1024-debug",
+      "displayName": "Falcon-padded-1024 / Debug",
+      "configurePreset": "falcon-padded-1024-debug"
+    },
+    {
+      "name": "falcon-padded-1024-release",
+      "displayName": "Falcon-padded-1024 / Release",
+      "configurePreset": "falcon-padded-1024-release"
+    },
+    {
+      "name": "sphincs-sha2-128f-simple-debug",
+      "displayName": "SPHINCS+-sha2-128f-simple / Debug",
+      "configurePreset": "sphincs-sha2-128f-simple-debug"
+    },
+    {
+      "name": "sphincs-sha2-128f-simple-release",
+      "displayName": "SPHINCS+-sha2-128f-simple / Release",
+      "configurePreset": "sphincs-sha2-128f-simple-release"
+    },
+    {
+      "name": "sphincs-sha2-128s-simple-debug",
+      "displayName": "SPHINCS+-sha2-128s-simple / Debug",
+      "configurePreset": "sphincs-sha2-128s-simple-debug"
+    },
+    {
+      "name": "sphincs-sha2-128s-simple-release",
+      "displayName": "SPHINCS+-sha2-128s-simple / Release",
+      "configurePreset": "sphincs-sha2-128s-simple-release"
+    },
+    {
+      "name": "sphincs-sha2-192f-simple-debug",
+      "displayName": "SPHINCS+-sha2-192f-simple / Debug",
+      "configurePreset": "sphincs-sha2-192f-simple-debug"
+    },
+    {
+      "name": "sphincs-sha2-192f-simple-release",
+      "displayName": "SPHINCS+-sha2-192f-simple / Release",
+      "configurePreset": "sphincs-sha2-192f-simple-release"
+    },
+    {
+      "name": "sphincs-sha2-192s-simple-debug",
+      "displayName": "SPHINCS+-sha2-192s-simple / Debug",
+      "configurePreset": "sphincs-sha2-192s-simple-debug"
+    },
+    {
+      "name": "sphincs-sha2-192s-simple-release",
+      "displayName": "SPHINCS+-sha2-192s-simple / Release",
+      "configurePreset": "sphincs-sha2-192s-simple-release"
+    },
+    {
+      "name": "sphincs-sha2-256f-simple-debug",
+      "displayName": "SPHINCS+-sha2-256f-simple / Debug",
+      "configurePreset": "sphincs-sha2-256f-simple-debug"
+    },
+    {
+      "name": "sphincs-sha2-256f-simple-release",
+      "displayName": "SPHINCS+-sha2-256f-simple / Release",
+      "configurePreset": "sphincs-sha2-256f-simple-release"
+    },
+    {
+      "name": "sphincs-sha2-256s-simple-debug",
+      "displayName": "SPHINCS+-sha2-256s-simple / Debug",
+      "configurePreset": "sphincs-sha2-256s-simple-debug"
+    },
+    {
+      "name": "sphincs-sha2-256s-simple-release",
+      "displayName": "SPHINCS+-sha2-256s-simple / Release",
+      "configurePreset": "sphincs-sha2-256s-simple-release"
+    },
+    {
+      "name": "sphincs-shake-128f-simple-debug",
+      "displayName": "SPHINCS+-shake-128f-simple / Debug",
+      "configurePreset": "sphincs-shake-128f-simple-debug"
+    },
+    {
+      "name": "sphincs-shake-128f-simple-release",
+      "displayName": "SPHINCS+-shake-128f-simple / Release",
+      "configurePreset": "sphincs-shake-128f-simple-release"
+    },
+    {
+      "name": "sphincs-shake-128s-simple-debug",
+      "displayName": "SPHINCS+-shake-128s-simple / Debug",
+      "configurePreset": "sphincs-shake-128s-simple-debug"
+    },
+    {
+      "name": "sphincs-shake-128s-simple-release",
+      "displayName": "SPHINCS+-shake-128s-simple / Release",
+      "configurePreset": "sphincs-shake-128s-simple-release"
+    },
+    {
+      "name": "sphincs-shake-192f-simple-debug",
+      "displayName": "SPHINCS+-shake-192f-simple / Debug",
+      "configurePreset": "sphincs-shake-192f-simple-debug"
+    },
+    {
+      "name": "sphincs-shake-192f-simple-release",
+      "displayName": "SPHINCS+-shake-192f-simple / Release",
+      "configurePreset": "sphincs-shake-192f-simple-release"
+    },
+    {
+      "name": "sphincs-shake-192s-simple-debug",
+      "displayName": "SPHINCS+-shake-192s-simple / Debug",
+      "configurePreset": "sphincs-shake-192s-simple-debug"
+    },
+    {
+      "name": "sphincs-shake-192s-simple-release",
+      "displayName": "SPHINCS+-shake-192s-simple / Release",
+      "configurePreset": "sphincs-shake-192s-simple-release"
+    },
+    {
+      "name": "sphincs-shake-256f-simple-debug",
+      "displayName": "SPHINCS+-shake-256f-simple / Debug",
+      "configurePreset": "sphincs-shake-256f-simple-debug"
+    },
+    {
+      "name": "sphincs-shake-256f-simple-release",
+      "displayName": "SPHINCS+-shake-256f-simple / Release",
+      "configurePreset": "sphincs-shake-256f-simple-release"
+    },
+    {
+      "name": "sphincs-shake-256s-simple-debug",
+      "displayName": "SPHINCS+-shake-256s-simple / Debug",
+      "configurePreset": "sphincs-shake-256s-simple-debug"
+    },
+    {
+      "name": "sphincs-shake-256s-simple-release",
+      "displayName": "SPHINCS+-shake-256s-simple / Release",
+      "configurePreset": "sphincs-shake-256s-simple-release"
+    }
+  ]
 }

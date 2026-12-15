@@ -1,0 +1,4 @@
+Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+Falcon-padded-512,Keygen,1,1187055985,18547750,0,1187055985,18547.749,64000000,OK
+Falcon-padded-512,Sign,1,387959425,6061867,0,387959425,6061.866,64000000,OK
+Falcon-padded-512,Verify,1,4763373,74428,0,4763373,74.427,64000000,OK

@@ -1,7 +1,7 @@
 # NUCLEO-H753ZI — Δοκιμές στην πλακέτα
 
-Στις 15/12/2026 έχουμε επιβεβαίωση λειτουργίας για **5 από τις 19 παραλλαγές**.
-Επόμενο preset στη σειρά του [CMakePresets.json](CMakePresets.json) είναι το `falcon-padded-512-debug`.
+Στις 15/12/2026 έχουμε επιβεβαίωση λειτουργίας για **8 από τις 19 παραλλαγές**.
+Επόμενο preset στη σειρά του [CMakePresets.json](CMakePresets.json) είναι το `sphincs-sha2-128s-simple-debug`.
 
 ## Πρόοδος ανά παραλλαγή
 
@@ -16,9 +16,9 @@
 | `ml-dsa-87-debug` | OK | OK, σειριακή έξοδος 15/12/2026 |
 | `falcon-512-debug` | OK | OK, 15/12/2026 · [Keygen, Sign, Verify με DWT και TIM2](board-results/falcon-512-debug_20261215_tim2-01.csv) |
 | `falcon-1024-debug` | OK | OK, 15/12/2026 · [Keygen, Sign, Verify με DWT και TIM2](board-results/falcon-1024-debug_20261215_161154.csv) |
-| `falcon-padded-512-debug` | — | — |
-| `falcon-padded-1024-debug` | — | — |
-| `sphincs-sha2-128f-simple-debug` | — | — |
+| `falcon-padded-512-debug` | OK | OK, 15/12/2026 · [Keygen, Sign, Verify με DWT και TIM2](board-results/falcon-padded-512-debug_20261215_tim2-01.csv) |
+| `falcon-padded-1024-debug` | OK | OK, 15/12/2026 · [Keygen, Sign, Verify με DWT και TIM2](board-results/falcon-padded-1024-debug_20261215_tim2-01.csv) · HAL 0 ms στην εκκίνηση |
+| `sphincs-sha2-128f-simple-debug` | OK | OK, 15/12/2026 · [Keygen, Sign, Verify με DWT και TIM2](board-results/sphincs-sha2-128f-simple-debug_20261215_tim2-01.csv) |
 | `sphincs-sha2-128s-simple-debug` | — | — |
 | `sphincs-sha2-192f-simple-debug` | — | — |
 | `sphincs-sha2-192s-simple-debug` | — | — |
@@ -221,6 +221,172 @@ Modified signature rejected: OK
 Welcome to STM32 world !
 ```
 
+### Falcon-padded-512 — DWT και TIM2, 15/12/2026
+
+Το `falcon-padded-512-debug` ολοκληρώθηκε με exit code 0 σε 13,574 s.
+Στην COM12 επιβεβαιώθηκαν η παραγωγή κλειδιών, η υπογραφή, η επαλήθευση
+και η απόρριψη της αλλοιωμένης υπογραφής. Η υπογραφή είχε το αναμενόμενο
+σταθερό μήκος των 666 bytes. Το [CSV της εκτέλεσης](board-results/falcon-padded-512-debug_20261215_tim2-01.csv)
+περιέχει ένα δείγμα ανά πράξη στα 64 MHz.
+
+| Πράξη | Συνολικοί κύκλοι | Χρόνος DWT (μs) | TIM2 (μs) | Πλήρεις περίοδοι DWT |
+|---|---:|---:|---:|---:|
+| Keygen | 1187055985 | 18547749 | 18547750 | 0 |
+| Sign | 387959425 | 6061866 | 6061867 | 0 |
+| Verify | 4763373 | 74427 | 74428 | 0 |
+
+Στον έλεγχο εκκίνησης ο DWT έδωσε 5001,46875 μs, ο TIM2 5003 μs και το HAL
+προχώρησε κατά 5 ms. Στις τρεις πράξεις η μέγιστη απόλυτη απόκλιση DWT και
+TIM2 πριν από την αποκοπή στο μs ήταν 0,984375 μs (Sign).
+
+| Περιοχή | Αναφορά linker | Χωρητικότητα |
+|---|---:|---:|
+| FLASH | 129316 B | 2 MiB |
+| DTCMRAM | 4072 B | 128 KiB |
+| STACKRAM | 256 KiB δεσμευμένα | 256 KiB |
+| RAM | 0 B | 256 KiB |
+| RAM_D2 | 0 B | 288 KiB |
+| RAM_D3 | 0 B | 64 KiB |
+| ITCMRAM | 0 B | 64 KiB |
+
+Το `pqclean.c.su` αναφέρει 17000 B για την `crypto_sign_keypair`, 41080 B
+για τη `do_sign` και 4152 B για τη `do_verify`. Πρόκειται για επιμέρους
+stack frames. Η μέγιστη χρήση stack κατά την εκτέλεση παραμένει άγνωστη.
+SHA-256 του τοπικού ELF στο `build/falcon-padded-512-debug/`
+`2BAAD032D75421CA7F13A651407D93F998D78C44A2E31B4F06FFF3A006BEDBDF`.
+
+```text
+---- Opened the serial port COM12 ----
+Timer check: DWT=320094 cycles, TIM2=5003 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+Falcon-padded-512: key generation...
+Key generation OK
+CSV,Falcon-padded-512,Keygen,1,1187055985,18547750,0,1187055985,18547.749,64000000,OK
+Keygen: 1187055985 cycles, 18547749 us (TIM2=18547750 us, wraps=0)
+Signing...
+Signing OK: 666 bytes
+CSV,Falcon-padded-512,Sign,1,387959425,6061867,0,387959425,6061.866,64000000,OK
+Sign: 387959425 cycles, 6061866 us (TIM2=6061867 us, wraps=0)
+Verifying...
+Verification OK
+CSV,Falcon-padded-512,Verify,1,4763373,74428,0,4763373,74.427,64000000,OK
+Verify: 4763373 cycles, 74427 us (TIM2=74428 us, wraps=0)
+Modified signature rejected: OK
+Welcome to STM32 world !
+```
+
+### Falcon-padded-1024 — DWT και TIM2, 15/12/2026
+
+Το `falcon-padded-1024-debug` ολοκληρώθηκε με exit code 0 σε 13,216 s.
+Στην πλακέτα πέρασαν η παραγωγή κλειδιών, η υπογραφή, η επαλήθευση και
+η απόρριψη της αλλοιωμένης υπογραφής. Η υπογραφή είχε το αναμενόμενο
+σταθερό μήκος των 1280 bytes. Το [CSV της εκτέλεσης](board-results/falcon-padded-1024-debug_20261215_tim2-01.csv)
+περιέχει ένα δείγμα ανά πράξη στα 64 MHz.
+
+| Πράξη | Συνολικοί κύκλοι | Χρόνος DWT (μs) | TIM2 (μs) | Πλήρεις περίοδοι DWT |
+|---|---:|---:|---:|---:|
+| Keygen | 6438175363 | 100596490 | 100596491 | 1 |
+| Sign | 847191705 | 13237370 | 13237371 | 0 |
+| Verify | 9683480 | 151304 | 151305 | 0 |
+
+Για το Keygen ισχύει `2143208067 + 4294967296 = 6438175363` κύκλοι.
+Η μέγιστη απόλυτη διαφορά DWT και TIM2 πριν από την αποκοπή στο μs
+ήταν 0,953125 μs (Keygen), εντός της ανοχής των 10 μs.
+
+**Διαγνωστικό εκκίνησης.** Ο DWT έδωσε 5001,5625 μs και ο TIM2 5003 μs.
+Η τιμή της `HAL_GetTick()` έμεινε ίδια σε αυτό το διάστημα. Το `CTRL=0x10007`
+δείχνει ενεργό SysTick με ενεργοποιημένη διακοπή και το `LOAD=63999`
+αντιστοιχεί σε 1 ms στα 64 MHz. Η αιτία της μηδενικής διαφοράς παραμένει
+άγνωστη. Οι χρονομετρήσεις των τριών πράξεων χρησιμοποιούν DWT και TIM2.
+Για συγκρίσεις επιδόσεων χρειάζεται επανάληψη με ίδιες συνθήκες διακοπών.
+
+| Περιοχή | Αναφορά linker | Χωρητικότητα |
+|---|---:|---:|
+| FLASH | 129316 B | 2 MiB |
+| DTCMRAM | 6600 B | 128 KiB |
+| STACKRAM | 256 KiB δεσμευμένα | 256 KiB |
+| RAM | 0 B | 256 KiB |
+| RAM_D2 | 0 B | 288 KiB |
+| RAM_D3 | 0 B | 64 KiB |
+| ITCMRAM | 0 B | 64 KiB |
+
+Το `pqclean.c.su` αναφέρει 33896 B για την `crypto_sign_keypair`, 82040 B
+για τη `do_sign` και 8248 B για τη `do_verify`. Πρόκειται για επιμέρους
+stack frames. Η μέγιστη χρήση stack κατά την εκτέλεση παραμένει άγνωστη.
+SHA-256 του τοπικού ELF στο `build/falcon-padded-1024-debug/`
+`A2A045B270F2CD7A227DB3D61376B5DB781222B4AFA5C3E0880EB3E8EFF0E792`.
+
+```text
+Timer check: DWT=320100 cycles, TIM2=5003 us, HAL=0 ms
+HAL tick stalled: PRIMASK=0 BASEPRI=0 FAULTMASK=0 SysTick CTRL=0x10007 LOAD=63999 VTOR=0x8000000
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+Falcon-padded-1024: key generation...
+Key generation OK
+CSV,Falcon-padded-1024,Keygen,1,2143208067,100596491,1,6438175363,100596.490,64000000,OK
+Keygen: 6438175363 cycles, 100596490 us (TIM2=100596491 us, wraps=1)
+Signing...
+Signing OK: 1280 bytes
+CSV,Falcon-padded-1024,Sign,1,847191705,13237371,0,847191705,13237.370,64000000,OK
+Sign: 847191705 cycles, 13237370 us (TIM2=13237371 us, wraps=0)
+Verifying...
+Verification OK
+CSV,Falcon-padded-1024,Verify,1,9683480,151305,0,9683480,151.304,64000000,OK
+Verify: 9683480 cycles, 151304 us (TIM2=151305 us, wraps=0)
+Modified signature rejected: OK
+Welcome to STM32 world !
+```
+
+### SPHINCS+-sha2-128f-simple — DWT και TIM2, 15/12/2026
+
+Το τοπικό build `sphincs-sha2-128f-simple-debug` αντιστοιχεί στην παραλλαγή
+που αναφέρει η COM12. Πέρασαν η παραγωγή κλειδιών, η υπογραφή, η επαλήθευση
+και η απόρριψη της αλλοιωμένης υπογραφής. Το μήκος της υπογραφής ήταν
+17088 bytes, όπως ορίζει το `api.h` της παραλλαγής. Το [CSV της εκτέλεσης](board-results/sphincs-sha2-128f-simple-debug_20261215_tim2-01.csv)
+περιέχει ένα δείγμα ανά πράξη στα 64 MHz.
+
+| Πράξη | Συνολικοί κύκλοι | Χρόνος DWT (μs) | TIM2 (μs) | Πλήρεις περίοδοι DWT |
+|---|---:|---:|---:|---:|
+| Keygen | 94480822 | 1476262 | 1476264 | 0 |
+| Sign | 2226583064 | 34790360 | 34790361 | 0 |
+| Verify | 154252488 | 2410195 | 2410196 | 0 |
+
+Στον έλεγχο εκκίνησης ο DWT έδωσε 5001,78125 μs, ο TIM2 5003 μs και το HAL
+προχώρησε κατά 5 ms. Στις τρεις πράξεις η μεγαλύτερη απόλυτη απόκλιση
+DWT και TIM2 πριν από την αποκοπή στο μs ήταν 1,15625 μs (Keygen).
+
+Από το τοπικό `nucleo-h753zi.map` προκύπτουν 57064 B στη FLASH και
+18400 B στη DTCMRAM, μαζί με τη δέσμευση heap. Ο linker δεσμεύει
+256 KiB στη STACKRAM. Στο `sign.c.su` τα επιμέρους stack frames είναι
+64 B για την `crypto_sign_keypair`, 240 B για την `crypto_sign_signature`
+και 824 B για την `crypto_sign_verify`. Η μέγιστη χρήση stack κατά την
+εκτέλεση παραμένει άγνωστη.
+
+SHA-256 του τοπικού ELF στο `build/sphincs-sha2-128f-simple-debug/`
+`28027ECB1A6DB62741F5CDEF3B094E1DA15D1E3F1A4644FD3270FFEE5D002A4D`.
+
+```text
+---- Opened the serial port COM12 ----
+Timer check: DWT=320114 cycles, TIM2=5003 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+SPHINCS+-sha2-128f-simple: key generation...
+Key generation OK
+CSV,SPHINCS+-sha2-128f-simple,Keygen,1,94480822,1476264,0,94480822,1476.262,64000000,OK
+Keygen: 94480822 cycles, 1476262 us (TIM2=1476264 us, wraps=0)
+Signing...
+Signing OK: 17088 bytes
+CSV,SPHINCS+-sha2-128f-simple,Sign,1,2226583064,34790361,0,2226583064,34790.360,64000000,OK
+Sign: 2226583064 cycles, 34790360 us (TIM2=34790361 us, wraps=0)
+Verifying...
+Verification OK
+CSV,SPHINCS+-sha2-128f-simple,Verify,1,154252488,2410196,0,154252488,2410.195,64000000,OK
+Verify: 154252488 cycles, 2410195 us (TIM2=2410196 us, wraps=0)
+Modified signature rejected: OK
+Welcome to STM32 world !
+```
+
 ### Οδηγίες επανάληψης με DWT και TIM2
 
 Το firmware μετρά χωριστά Keygen, Sign και Verify. Η τρέχουσα ρύθμιση
@@ -229,7 +395,7 @@ Welcome to STM32 world !
 διαιρέτες APB1. Ο TIM2 δεσμεύεται αποκλειστικά από το `pqc_timer.c`.
 Το `HAL_GetTick()` χρησιμοποιείται μόνο για διάγνωση στην εκκίνηση.
 
-1. Με το preset `falcon-1024-debug`, άνοιξε το UART στα 115200 8N1
+1. Με το preset της αντίστοιχης παραλλαγής, άνοιξε το UART στα 115200 8N1
    και κάνε reset χωρίς breakpoints. Στο `Timer check` αναμένονται περίπου
    320000 κύκλοι και 5000 μs. Αν αποτύχει ο έλεγχος, η δοκιμή σταματά.
 2. Κράτησε τις γραμμές που αρχίζουν με `CSV,` και αφαίρεσε το πρόθεμα

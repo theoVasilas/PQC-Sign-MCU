@@ -1,2 +1,2 @@
 CompileFlags:
-  CompilationDatabase: build/falcon-512-debug
+  CompilationDatabase: build/sphincs-sha2-128f-simple-debug

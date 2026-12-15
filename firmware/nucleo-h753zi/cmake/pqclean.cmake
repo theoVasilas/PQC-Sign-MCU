@@ -67,6 +67,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     "${PQC_HASH_SOURCE}"
     Core/Src/randombytes_stm32.c
     Core/Src/pqc_test.c
+    Core/Src/pqc_timer.c
 )
 
 # Header search directories; randombytes is provided by STM32 hardware RNG.

@@ -3,6 +3,7 @@
 #include "main.h"
 #include "signature_api.h"
 #include "pqc_test.h"
+#include "pqc_timer.h"
 
 /*
  * Λειτουργική δοκιμή του σχήματος που επιλέχθηκε στο CMake:
@@ -12,7 +13,7 @@
  * 4. Αλλοιώνει την υπογραφή και ελέγχει ότι απορρίπτεται.
  *
  * Η δοκιμή εμφανίζει τα αποτελέσματα στη σειριακή θύρα.
- * Μετρά τους κύκλους και τον χρόνο δημιουργίας κλειδιών.
+ * Μετρά χωριστά την παραγωγή κλειδιών, την υπογραφή και την επαλήθευση.
  */
 
 /* ---------- Signature test ---------- */
@@ -26,57 +27,29 @@ void pqc_test(void)
     const uint8_t message[] = "Hello from STM32!";
     size_t signature_length = 0;
     int result;
-    uint32_t start_cycles;
-    uint32_t keygen_cycles;
-    uint32_t keygen_us;
-
-    /* Ενημέρωση της συχνότητας πυρήνα για τη μετατροπή κύκλων σε χρόνο. */
-    SystemCoreClockUpdate();
-
-    /* Ενεργοποίηση του DWT και ξεκλείδωμα των καταχωρητών του Cortex-M7. */
-    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
-    DWT->LAR = 0xC5ACCE55UL;
-    DWT->CYCCNT = 0;
-    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
-    __DSB();
-    __ISB();
-
-    /* Έλεγχος ότι ο μετρητής προχωρά */
-    start_cycles = DWT->CYCCNT;
-    __NOP();
-    __NOP();
-    __NOP();
-    if (DWT->CYCCNT == start_cycles)
-    {
-        printf("DWT cycle counter FAILED\r\n");
-        return;
-    }
+    pqc_timer_t timer;
+    if (!pqc_timer_init()){printf("DWT/TIM2 check FAILED\r\n");return;}
 
     printf("Core clock: %lu Hz\r\n", (unsigned long)SystemCoreClock);
-
-    printf("%s: key generation...\r\n", TEST_NAME);
+    pqc_timer_print_header();
 
     /* Generate a key pair -----------------------------------------------*/
-    
-    /* Χρονομέτρηση μόνο της keygen, μαζί με το hardware RNG που καλεί. */
-    __DSB();
-    __ISB();
-    start_cycles = DWT->CYCCNT;
+    /* Περιλαμβάνεται ο χρόνος του hardware RNG που καλεί η keygen. */
+    printf("%s: key generation...\r\n", TEST_NAME);
+    pqc_timer_start(&timer);
+
     result = test_keypair( public_key, secret_key);
-    __DSB();
-    __ISB();
-    keygen_cycles = DWT->CYCCNT - start_cycles;
 
-    keygen_us = (uint32_t)(((uint64_t)keygen_cycles * 1000000ULL) / SystemCoreClock);
+    pqc_timer_stop(&timer);
 
-    if (result != 0)    {
-        printf("Key generation FAILED\r\n");
-        return;
-    }
+    if (result != 0){printf("Key generation FAILED\r\n");return;}
 
     printf("Key generation OK\r\n");
-    printf("Keygen: %lu cycles, %lu us\r\n", (unsigned long)keygen_cycles, (unsigned long)keygen_us);
+    pqc_timer_print(TEST_NAME, "Keygen", 1U, &timer);
+
+    /* Sign a message --------------------------------------------------*/
     printf("Signing...\r\n");
+    pqc_timer_start(&timer);
 
     result = test_sign(
         signature, 
@@ -85,15 +58,16 @@ void pqc_test(void)
         sizeof(message) - 1, 
         secret_key);
 
-    if (result != 0)
-    {
-        printf("Signing FAILED\r\n");
-        return;
-    }
+    pqc_timer_stop(&timer);
+
+    if (result != 0){printf("Signing FAILED\r\n");return;}
 
     printf("Signing OK: %lu bytes\r\n", (unsigned long)signature_length);
+    pqc_timer_print(TEST_NAME, "Sign", 1U, &timer);
 
     /* Verify the signature --------------------------------------------*/
+    printf("Verifying...\r\n");
+    pqc_timer_start(&timer);
 
     result = test_verify(
         signature, 
@@ -102,23 +76,20 @@ void pqc_test(void)
         sizeof(message) - 1, 
         public_key);
 
-    if (result != 0)
-    {
-        printf("Verification FAILED\r\n");
-        return;
-    }
+    pqc_timer_stop(&timer);
+
+    if (result != 0){printf("Verification FAILED\r\n");return;}
 
     printf("Verification OK\r\n");
+    pqc_timer_print(TEST_NAME, "Verify", 1U, &timer);
 
     /* A modified signature must be rejected. --------------------------*/
     signature[0] ^= 1;
-
     result = test_verify(
         signature, 
         signature_length,
         message, 
         sizeof(message) - 1, 
         public_key);
-
     printf("Modified signature rejected: %s\r\n",  result != 0 ? "OK" : "FAILED");
 }

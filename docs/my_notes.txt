@@ -19,24 +19,6 @@ Welcome to STM32 world !
 
 
 ---- Opened the serial port COM12 ----
-Timer check: DWT=320114 cycles, TIM2=5003 us, HAL=5 ms
-Core clock: 64000000 Hz
-CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
-SPHINCS+-sha2-192f-simple: key generation...
-Key generation OK
-CSV,SPHINCS+-sha2-192f-simple,Keygen,1,147328103,2302003,0,147328103,2302.001,64000000,OK
-Keygen: 147328103 cycles, 2302001 us (TIM2=2302003 us, wraps=0)
-Signing...
-Signing OK: 35664 bytes
-CSV,SPHINCS+-sha2-192f-simple,Sign,1,171259912,69784801,1,4466227208,69784.800,64000000,OK
-Sign: 4466227208 cycles, 69784800 us (TIM2=69784801 us, wraps=1)
-Verifying...
-Verification OK
-CSV,SPHINCS+-sha2-192f-simple,Verify,1,245364586,3833823,0,245364586,3833.821,64000000,OK
-Verify: 245364586 cycles, 3833821 us (TIM2=3833823 us, wraps=0)
-Modified signature rejected: OK
-Welcome to STM32 world !
-
 14:11:45:880 -> Timer check: DWT=320114 cycles, TIM2=5003 us, HAL=5 ms
 14:11:45:881 -> Core clock: 64000000 Hz
 14:11:45:881 -> CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
@@ -55,3 +37,23 @@ Welcome to STM32 world !
 14:13:05:402 -> Modified signature rejected: OK
 14:13:05:405 -> Welcome to STM32 world !
 ---- Closed the serial port COM12 ----
+
+
+---- Opened the serial port COM12 ----
+14:26:58:035 -> Timer check: DWT=320095 cycles, TIM2=5003 us, HAL=5 ms
+14:26:58:040 -> Core clock: 64000000 Hz
+14:26:58:042 -> CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+14:26:58:052 -> SPHINCS+-sha2-192s-simple: key generation...
+14:29:30:028 -> Key generation OK
+14:29:30:030 -> CSV,SPHINCS+-sha2-192s-simple,Keygen,1,1166151590,152438848,2,9756086182,152438.846,64000000,OK
+14:29:30:039 -> Keygen: 9756086182 cycles, 152438846 us (TIM2=152438848 us, wraps=2)
+14:29:30:046 -> Signing...
+14:59:42:836 -> Signing OK: 16224 bytes
+14:59:42:839 -> CSV,SPHINCS+-sha2-192s-simple,Sign,1,403827657,1818249136,27,116367944649,1818249.135,64000000,OK
+14:59:42:848 -> Sign: 116367944649 cycles, 1818249135 us (TIM2=1818249136 us, wraps=27)
+14:59:42:855 -> Verifying...
+14:59:44:421 -> Verification OK
+14:59:44:422 -> CSV,SPHINCS+-sha2-192s-simple,Verify,1,100372078,1568315,0,100372078,1568.313,64000000,OK
+14:59:44:431 -> Verify: 100372078 cycles, 1568313 us (TIM2=1568315 us, wraps=0)
+14:59:45:956 -> Modified signature rejected: OK
+14:59:45:959 -> Welcome to STM32 world !

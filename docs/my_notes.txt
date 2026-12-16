@@ -1,0 +1,20 @@
+---- Opened the serial port COM12 ----
+Timer check: DWT=320077 cycles, TIM2=5003 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+SPHINCS+-sha2-128s-simple: key generation...
+Key generation OK
+CSV,SPHINCS+-sha2-128s-simple,Keygen,1,1477572334,90195933,1,5772539630,90195.931,64000000,OK
+Keygen: 5772539630 cycles, 90195931 us (TIM2=90195933 us, wraps=1)
+Signing...
+Signing OK: 7856 bytes
+CSV,SPHINCS+-sha2-128s-simple,Sign,1,1089213160,688107597,10,44038886120,688107.595,64000000,OK
+Sign: 44038886120 cycles, 688107595 us (TIM2=688107597 us, wraps=10)
+Verifying...
+Verification OK
+CSV,SPHINCS+-sha2-128s-simple,Verify,1,45590253,712348,0,45590253,712.347,64000000,OK
+Verify: 45590253 cycles, 712347 us (TIM2=712348 us, wraps=0)
+Modified signature rejected: OK
+Welcome to STM32 world !
+
+

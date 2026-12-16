@@ -2,11 +2,12 @@
 #include "main.h"
 #include <stdio.h>
 
-/* 1 μs ανά tick. Κάθε μέτρηση πρέπει να διαρκεί λιγότερο από 2^32 μs. */
+/* 1 μs ανά tick. Το UIF καταγράφει μία υπερχείλιση ανά μέτρηση. */
 #define TIM2_TICK_HZ 1000000U
 #define MAX_SKEW_US 10U
 
 static bool elapsed_cycles(const pqc_timer_t *timer, uint32_t hz, uint64_t *cycles);
+static void print_u64(uint64_t value);
 
 bool pqc_timer_init(void)
 {
@@ -38,15 +39,13 @@ bool pqc_timer_init(void)
         return false;
     }
 
-    /* Ελεύθερη μέτρηση χωρίς διακοπές και χωρίς εξάρτηση από το SysTick. */
+    /* Αποκλειστική χρήση του TIM2 χωρίς διακοπές ή εξάρτηση από το SysTick. */
     __HAL_RCC_TIM2_CLK_ENABLE();
     __HAL_RCC_TIM2_FORCE_RESET();
     __HAL_RCC_TIM2_RELEASE_RESET();
     TIM2->PSC = pclk / TIM2_TICK_HZ - 1U;
     TIM2->ARR = UINT32_MAX;
     TIM2->EGR = TIM_EGR_UG;
-    TIM2->SR = 0U;
-    TIM2->CR1 = TIM_CR1_CEN;
 
     /* Σύντομος έλεγχος πριν από τις πράξεις, χωρίς HAL_Delay ή αναμονή IRQ. */
     pqc_timer_t probe;
@@ -59,9 +58,9 @@ bool pqc_timer_init(void)
     }
     pqc_timer_stop(&probe);
     uint32_t hal_ms = HAL_GetTick() - hal_start;
-    printf("Timer check: DWT=%lu cycles, TIM2=%lu us, HAL=%lu ms\r\n",
-           (unsigned long)probe.cycles, (unsigned long)probe.tim2_us,
-           (unsigned long)hal_ms);
+    printf("Timer check: DWT=%lu cycles, TIM2=", (unsigned long)probe.cycles);
+    print_u64(probe.tim2_us);
+    printf(" us, HAL=%lu ms\r\n", (unsigned long)hal_ms);
     if (hal_ms == 0U)
     {
         printf("HAL tick stalled: PRIMASK=%lu BASEPRI=%lu FAULTMASK=%lu "
@@ -71,13 +70,16 @@ bool pqc_timer_init(void)
                (unsigned long)SysTick->LOAD, (unsigned long)SCB->VTOR);
     }
     uint64_t checked;
-    return probe.cycles >= target && probe.tim2_us != 0U &&
+    return probe.cycles >= target && probe.tim2_us != 0U && probe.tim2_us <= UINT32_MAX &&
            elapsed_cycles(&probe, SystemCoreClock, &checked);
 }
 
 void pqc_timer_start(pqc_timer_t *timer)
 {
-    timer->tim2_us = TIM2->CNT;
+    /* Ο TIM2 είναι σταματημένος. Καθαρίζουμε και το UIF από το αρχικό UG. */
+    TIM2->CNT = 0U;
+    TIM2->SR = 0U;
+    TIM2->CR1 = TIM_CR1_CEN;
     __DSB();
     __ISB();
     timer->cycles = DWT->CYCCNT;
@@ -88,9 +90,14 @@ void pqc_timer_stop(pqc_timer_t *timer)
     __DSB();
     __ISB();
     uint32_t end_cycles = DWT->CYCCNT;
-    uint32_t end_ticks = TIM2->CNT;
+    /* Παγώνουμε τον TIM2 πριν διαβάσουμε CNT και UIF για το ίδιο στιγμιότυπο. */
+    TIM2->CR1 = 0U;
+    timer->tim2_us = TIM2->CNT;
+    if ((TIM2->SR & TIM_SR_UIF) != 0U)
+    {
+        timer->tim2_us += UINT64_C(1) << 32;
+    }
     timer->cycles = end_cycles - timer->cycles;
-    timer->tim2_us = end_ticks - timer->tim2_us;
 }
 
 /*
@@ -100,7 +107,7 @@ void pqc_timer_stop(pqc_timer_t *timer)
 static bool elapsed_cycles(const pqc_timer_t *timer, uint32_t hz, uint64_t *cycles)
 {
     const uint64_t period = UINT64_C(1) << 32;
-    uint64_t expected = (uint64_t)timer->tim2_us * hz / TIM2_TICK_HZ;
+    uint64_t expected = timer->tim2_us * hz / TIM2_TICK_HZ;
     uint64_t total = timer->cycles;
     if (expected > total)
     {
@@ -143,11 +150,12 @@ void pqc_timer_print(const char *algorithm, const char *operation,
 {
     uint32_t hz = SystemCoreClock;
     uint64_t cycles;
-    printf("CSV,%s,%s,%lu,%lu,%lu,", algorithm, operation, (unsigned long)iteration,
-           (unsigned long)timer->cycles, (unsigned long)timer->tim2_us);
+    printf("CSV,%s,%s,%lu,%lu,", algorithm, operation, (unsigned long)iteration,
+           (unsigned long)timer->cycles);
+    print_u64(timer->tim2_us);
     if (!elapsed_cycles(timer, hz, &cycles))
     {
-        printf(",,,%lu,INVALID\r\n", (unsigned long)hz);
+        printf(",,,,%lu,INVALID\r\n", (unsigned long)hz);
         printf("%s: timing INVALID\r\n", operation);
         return;
     }
@@ -155,7 +163,7 @@ void pqc_timer_print(const char *algorithm, const char *operation,
     /* Χωριστή μετατροπή ολόκληρων δευτερολέπτων για αποφυγή υπερχείλισης. */
     uint64_t us = (cycles / hz) * 1000000U + (cycles % hz) * 1000000U / hz;
     unsigned long wraps = (unsigned long)(cycles >> 32);
-    printf("%lu,", wraps);
+    printf(",%lu,", wraps);
     print_u64(cycles);
     printf(",%lu.%03lu,%lu,OK\r\n", (unsigned long)(us / 1000U),
            (unsigned long)(us % 1000U), (unsigned long)hz);
@@ -164,5 +172,7 @@ void pqc_timer_print(const char *algorithm, const char *operation,
     print_u64(cycles);
     printf(" cycles, ");
     print_u64(us);
-    printf(" us (TIM2=%lu us, wraps=%lu)\r\n", (unsigned long)timer->tim2_us, wraps);
+    printf(" us (TIM2=");
+    print_u64(timer->tim2_us);
+    printf(" us, wraps=%lu)\r\n", wraps);
 }

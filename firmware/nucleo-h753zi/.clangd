@@ -1,2 +1,2 @@
 CompileFlags:
-  CompilationDatabase: build/sphincs-sha2-192s-simple-debug
+  CompilationDatabase: build/sphincs-sha2-256s-simple-debug

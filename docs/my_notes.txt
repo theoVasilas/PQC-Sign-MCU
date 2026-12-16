@@ -1,3 +1,5 @@
+| `sphincs-sha2-128s-simple-debug` | — | — |
+
 ---- Opened the serial port COM12 ----
 Timer check: DWT=320077 cycles, TIM2=5003 us, HAL=5 ms
 Core clock: 64000000 Hz
@@ -17,6 +19,7 @@ Verify: 45590253 cycles, 712347 us (TIM2=712348 us, wraps=0)
 Modified signature rejected: OK
 Welcome to STM32 world !
 
+| `sphincs-sha2-192f-simple-debug` | — | — |
 
 ---- Opened the serial port COM12 ----
 14:11:45:880 -> Timer check: DWT=320114 cycles, TIM2=5003 us, HAL=5 ms
@@ -39,6 +42,8 @@ Welcome to STM32 world !
 ---- Closed the serial port COM12 ----
 
 
+| `sphincs-sha2-192s-simple-debug` | — | — |
+
 ---- Opened the serial port COM12 ----
 14:26:58:035 -> Timer check: DWT=320095 cycles, TIM2=5003 us, HAL=5 ms
 14:26:58:040 -> Core clock: 64000000 Hz
@@ -57,3 +62,70 @@ Welcome to STM32 world !
 14:59:44:431 -> Verify: 100372078 cycles, 1568313 us (TIM2=1568315 us, wraps=0)
 14:59:45:956 -> Modified signature rejected: OK
 14:59:45:959 -> Welcome to STM32 world !
+
+| `sphincs-sha2-256f-simple-debug` | — | — |
+
+---- Opened the serial port COM12 ----
+15:50:55:933 -> Timer check: DWT=320093 cycles, TIM2=5003 us, HAL=5 ms
+15:50:55:937 -> Core clock: 64000000 Hz
+15:50:55:940 -> CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+15:50:55:949 -> SPHINCS+-sha2-256f-simple: key generation...
+15:51:02:101 -> Key generation OK
+15:51:02:103 -> CSV,SPHINCS+-sha2-256f-simple,Keygen,1,394634279,6166161,0,394634279,6166.160,64000000,OK
+15:51:02:111 -> Keygen: 394634279 cycles, 6166160 us (TIM2=6166161 us, wraps=0)
+15:51:02:117 -> Signing...
+15:53:34:628 -> Signing OK: 49856 bytes
+15:53:34:631 -> CSV,SPHINCS+-sha2-256f-simple,Sign,1,1199989212,152967560,2,9789923804,152967.559,64000000,OK
+15:53:34:657 -> Sign: 9789923804 cycles, 152967559 us (TIM2=152967560 us, wraps=2)
+15:53:34:657 -> Verifying...
+15:53:38:605 -> Verification OK
+15:53:38:607 -> CSV,SPHINCS+-sha2-256f-simple,Verify,1,254026377,3969163,0,254026377,3969.162,64000000,OK
+15:53:38:615 -> Verify: 254026377 cycles, 3969162 us (TIM2=3969163 us, wraps=0)
+15:53:42:668 -> Modified signature rejected: OK
+15:53:42:672 -> Welcome to STM32 world !
+
+| `sphincs-sha2-256s-simple-debug` | — | — |
+
+17:43:08:329 -> Timer check: DWT=320116 cycles, TIM2=5002 us, HAL=5 ms
+17:43:08:334 -> Core clock: 64000000 Hz
+17:43:08:336 -> CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+17:43:08:346 -> SPHINCS+-sha2-256s-simple: key generation...
+17:44:56:256 -> Key generation OK
+17:44:56:258 -> CSV,SPHINCS+-sha2-256s-simple,Keygen,1,2632754592,108245655,1,6927721888,108245.654,64000000,OK
+17:44:56:336 -> Keygen: 6927721888 cycles, 108245654 us (TIM2=108245655 us, wraps=1)
+17:44:56:336 -> Signing...
+18:12:40:957 -> Signing OK: 29792 bytes
+18:12:40:960 -> CSV,SPHINCS+-sha2-256s-simple,Sign,1,3788465579,1669807512,24,106867680683,1669807.510,64000000,OK
+18:12:40:969 -> Sign: 106867680683 cycles, 1669807510 us (TIM2=1669807512 us, wraps=24)
+18:12:40:976 -> Verifying...
+18:12:43:318 -> Verification OK
+18:12:43:320 -> CSV,SPHINCS+-sha2-256s-simple,Verify,1,150227668,2347307,0,150227668,2347.307,64000000,OK
+18:12:43:328 -> Verify: 150227668 cycles, 2347307 us (TIM2=2347307 us, wraps=0)
+18:12:45:752 -> Modified signature rejected: OK
+18:12:45:755 -> Welcome to STM32 world !
+
+
+
+
+| `sphincs-shake-128f-simple-debug` | — | — |
+| `sphincs-shake-128s-simple-debug` | — | — |
+| `sphincs-shake-192f-simple-debug` | — | — |
+| `sphincs-shake-192s-simple-debug` | — | — |
+| `sphincs-shake-256f-simple-debug` | — | — |
+| `sphincs-shake-256s-simple-debug` | — | — |
+
+
+
+
+
+[build] [48/48] Linking C executable nucleo-h753zi.elf
+[build] Memory region         Used Size  Region Size  %age Used
+[build]          DTCMRAM:       31200 B       128 KB     23.80%
+[build]              RAM:           0 B       256 KB      0.00%
+[build]         STACKRAM:        256 KB       256 KB    100.00%
+[build]           RAM_D2:           0 B       288 KB      0.00%
+[build]           RAM_D3:           0 B        64 KB      0.00%
+[build]          ITCMRAM:           0 B        64 KB      0.00%
+[build]            FLASH:       53276 B         2 MB      2.54%
+[driver] Build completed: 00:00:11.551
+[build] Build finished with exit code 0

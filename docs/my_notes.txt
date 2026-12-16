@@ -18,3 +18,40 @@ Modified signature rejected: OK
 Welcome to STM32 world !
 
 
+---- Opened the serial port COM12 ----
+Timer check: DWT=320114 cycles, TIM2=5003 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+SPHINCS+-sha2-192f-simple: key generation...
+Key generation OK
+CSV,SPHINCS+-sha2-192f-simple,Keygen,1,147328103,2302003,0,147328103,2302.001,64000000,OK
+Keygen: 147328103 cycles, 2302001 us (TIM2=2302003 us, wraps=0)
+Signing...
+Signing OK: 35664 bytes
+CSV,SPHINCS+-sha2-192f-simple,Sign,1,171259912,69784801,1,4466227208,69784.800,64000000,OK
+Sign: 4466227208 cycles, 69784800 us (TIM2=69784801 us, wraps=1)
+Verifying...
+Verification OK
+CSV,SPHINCS+-sha2-192f-simple,Verify,1,245364586,3833823,0,245364586,3833.821,64000000,OK
+Verify: 245364586 cycles, 3833821 us (TIM2=3833823 us, wraps=0)
+Modified signature rejected: OK
+Welcome to STM32 world !
+
+14:11:45:880 -> Timer check: DWT=320114 cycles, TIM2=5003 us, HAL=5 ms
+14:11:45:881 -> Core clock: 64000000 Hz
+14:11:45:881 -> CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+14:11:45:881 -> SPHINCS+-sha2-192f-simple: key generation...
+14:11:48:181 -> Key generation OK
+14:11:48:183 -> CSV,SPHINCS+-sha2-192f-simple,Keygen,1,147328103,2302003,0,147328103,2302.001,64000000,OK
+14:11:48:192 -> Keygen: 147328103 cycles, 2302001 us (TIM2=2302003 us, wraps=0)
+14:11:48:198 -> Signing...
+14:12:57:776 -> Signing OK: 35664 bytes
+14:12:57:778 -> CSV,SPHINCS+-sha2-192f-simple,Sign,1,171256648,69784750,1,4466223944,69784.749,64000000,OK
+14:12:57:787 -> Sign: 4466223944 cycles, 69784749 us (TIM2=69784750 us, wraps=1)
+14:12:57:796 -> Verifying...
+14:13:01:548 -> Verification OK
+14:13:01:550 -> CSV,SPHINCS+-sha2-192f-simple,Verify,1,240907637,3764183,0,240907637,3764.181,64000000,OK
+14:13:01:563 -> Verify: 240907637 cycles, 3764181 us (TIM2=3764183 us, wraps=0)
+14:13:05:402 -> Modified signature rejected: OK
+14:13:05:405 -> Welcome to STM32 world !
+---- Closed the serial port COM12 ----

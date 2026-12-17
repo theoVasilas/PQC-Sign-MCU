@@ -181,7 +181,37 @@ Welcome to STM32 world !
 [driver] Build completed: 00:00:15.881
 [build] Build finished with exit code 0
 
+19:47:46:646 -> Timer check: DWT=320104 cycles, TIM2=5002 us, HAL=5 ms
+19:47:46:674 -> Core clock: 64000000 Hz
+19:47:46:674 -> CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+19:47:46:674 -> SPHINCS+-shake-192f-simple: key generation...
+19:47:55:956 -> Key generation OK
+19:47:55:958 -> CSV,SPHINCS+-shake-192f-simple,Keygen,1,596283632,9316932,0,596283632,9316.931,64000000,OK
+19:47:55:967 -> Keygen: 596283632 cycles, 9316931 us (TIM2=9316932 us, wraps=0)
+19:47:55:973 -> Signing...
+19:51:59:297 -> Signing OK: 35664 bytes
+19:51:59:299 -> CSV,SPHINCS+-shake-192f-simple,Sign,1,2737131645,244094275,3,15622033533,244094.273,64000000,OK
+19:51:59:309 -> Sign: 15622033533 cycles, 244094273 us (TIM2=244094275 us, wraps=3)
+19:51:59:315 -> Verifying...
+19:52:12:233 -> Verification OK
+19:52:12:235 -> CSV,SPHINCS+-shake-192f-simple,Verify,1,829336739,12958387,0,829336739,12958.386,64000000,OK
+19:52:12:244 -> Verify: 829336739 cycles, 12958386 us (TIM2=12958387 us, wraps=0)
+19:52:24:936 -> Modified signature rejected: OK
+19:52:24:940 -> Welcome to STM32 world !
+
 | `sphincs-shake-192s-simple-debug` | — | — |
+
+[build] Memory region         Used Size  Region Size  %age Used
+[build]          DTCMRAM:       17584 B       128 KB     13.42%
+[build]              RAM:           0 B       256 KB      0.00%
+[build]         STACKRAM:        256 KB       256 KB    100.00%
+[build]           RAM_D2:           0 B       288 KB      0.00%
+[build]           RAM_D3:           0 B        64 KB      0.00%
+[build]          ITCMRAM:           0 B        64 KB      0.00%
+[build]            FLASH:       53212 B         2 MB      2.54%
+
+
+
 | `sphincs-shake-256f-simple-debug` | — | — |
 | `sphincs-shake-256s-simple-debug` | — | — |
 

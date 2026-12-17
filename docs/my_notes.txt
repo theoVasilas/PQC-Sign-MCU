@@ -108,7 +108,39 @@ Welcome to STM32 world !
 
 
 | `sphincs-shake-128f-simple-debug` | — | — |
+
+[build] Memory region         Used Size  Region Size  %age Used
+[build]          DTCMRAM:       18400 B       128 KB     14.04%
+[build]              RAM:           0 B       256 KB      0.00%
+[build]         STACKRAM:        256 KB       256 KB    100.00%
+[build]           RAM_D2:           0 B       288 KB      0.00%
+[build]           RAM_D3:           0 B        64 KB      0.00%
+[build]          ITCMRAM:           0 B        64 KB      0.00%
+[build]            FLASH:       52924 B         2 MB      2.52%
+
+---- Opened the serial port COM12 ----
+Timer check: DWT=320088 cycles, TIM2=5002 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+SPHINCS+-shake-128f-simple: key generation...
+Key generation OK
+CSV,SPHINCS+-shake-128f-simple,Keygen,1,411617161,6431518,0,411617161,6431.518,64000000,OK
+Keygen: 411617161 cycles, 6431518 us (TIM2=6431518 us, wraps=0)
+Signing...
+Signing OK: 17088 bytes
+CSV,SPHINCS+-shake-128f-simple,Sign,1,1053735962,150682353,2,9643670554,150682.352,64000000,OK
+Sign: 9643670554 cycles, 150682352 us (TIM2=150682353 us, wraps=2)
+Verifying...
+Verification OK
+CSV,SPHINCS+-shake-128f-simple,Verify,1,558045881,8719468,0,558045881,8719.466,64000000,OK
+Verify: 558045881 cycles, 8719466 us (TIM2=8719468 us, wraps=0)
+Modified signature rejected: OK
+Welcome to STM32 world !
+
+
 | `sphincs-shake-128s-simple-debug` | — | — |
+
+
 | `sphincs-shake-192f-simple-debug` | — | — |
 | `sphincs-shake-192s-simple-debug` | — | — |
 | `sphincs-shake-256f-simple-debug` | — | — |

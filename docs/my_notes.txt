@@ -140,24 +140,49 @@ Welcome to STM32 world !
 
 | `sphincs-shake-128s-simple-debug` | — | — |
 
-
-| `sphincs-shake-192f-simple-debug` | — | — |
-| `sphincs-shake-192s-simple-debug` | — | — |
-| `sphincs-shake-256f-simple-debug` | — | — |
-| `sphincs-shake-256s-simple-debug` | — | — |
-
-
-
-
-
-[build] [48/48] Linking C executable nucleo-h753zi.elf
 [build] Memory region         Used Size  Region Size  %age Used
-[build]          DTCMRAM:       31200 B       128 KB     23.80%
+[build]          DTCMRAM:             B           KB      6.99%
 [build]              RAM:           0 B       256 KB      0.00%
 [build]         STACKRAM:        256 KB       256 KB    100.00%
 [build]           RAM_D2:           0 B       288 KB      0.00%
 [build]           RAM_D3:           0 B        64 KB      0.00%
 [build]          ITCMRAM:           0 B        64 KB      0.00%
-[build]            FLASH:       53276 B         2 MB      2.54%
-[driver] Build completed: 00:00:11.551
+[build]            FLASH:       52924 B         2 MB      2.52%
+
+18:08:56:793 -> Timer check: DWT=320097 cycles, TIM2=5002 us, HAL=5 ms
+18:08:56:798 -> Core clock: 64000000 Hz
+18:08:56:800 -> CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+18:08:56:810 -> SPHINCS+-shake-128s-simple: key generation...
+18:15:44:916 -> Key generation OK
+18:15:44:918 -> CSV,SPHINCS+-shake-128s-simple,Keygen,1,426958222,409324407,6,26196761998,409324.406,64000000,OK
+18:15:44:929 -> Keygen: 26196761998 cycles, 409324406 us (TIM2=409324407 us, wraps=6)
+18:15:44:935 -> Signing...
+19:07:24:680 -> Signing OK: 7856 bytes
+19:07:24:683 -> CSV,SPHINCS+-shake-128s-simple,Sign,1,1425635537,3109283299,46,198994131153,3109283.299,64000000,OK
+19:07:24:690 -> Sign: 198994131153 cycles, 3109283299 us (TIM2=3109283299 us, wraps=46)
+19:07:24:696 -> Verifying...
+19:07:27:974 -> Verification OK
+19:07:27:976 -> CSV,SPHINCS+-shake-128s-simple,Verify,1,210411912,3287687,0,210411912,3287.686,64000000,OK
+19:07:27:985 -> Verify: 210411912 cycles, 3287686 us (TIM2=3287687 us, wraps=0)
+19:07:31:094 -> Modified signature rejected: OK
+19:07:31:098 -> Welcome to STM32 world !
+
+| `sphincs-shake-192f-simple-debug` | — | — |
+
+[build] [48/48] Linking C executable nucleo-h753zi.elf
+[build] Memory region         Used Size  Region Size  %age Used
+[build]          DTCMRAM:       37024 B       128 KB     28.25%
+[build]              RAM:           0 B       256 KB      0.00%
+[build]         STACKRAM:        256 KB       256 KB    100.00%
+[build]           RAM_D2:           0 B       288 KB      0.00%
+[build]           RAM_D3:           0 B        64 KB      0.00%
+[build]          ITCMRAM:           0 B        64 KB      0.00%
+[build]            FLASH:       53188 B         2 MB      2.54%
+[driver] Build completed: 00:00:15.881
 [build] Build finished with exit code 0
+
+| `sphincs-shake-192s-simple-debug` | — | — |
+| `sphincs-shake-256f-simple-debug` | — | — |
+| `sphincs-shake-256s-simple-debug` | — | — |
+
+

@@ -210,9 +210,83 @@ Welcome to STM32 world !
 [build]          ITCMRAM:           0 B        64 KB      0.00%
 [build]            FLASH:       53212 B         2 MB      2.54%
 
+---- Opened the serial port COM12 ----
+Timer check: DWT=320096 cycles, TIM2=5002 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+SPHINCS+-shake-192s-simple: key generation...
+Key generation OK
+CSV,SPHINCS+-shake-192s-simple,Keygen,1,76311352,605172141,9,38731017016,605172.140,64000000,OK
+Keygen: 38731017016 cycles, 605172140 us (TIM2=605172141 us, wraps=9)
+Signing...
+Signing OK: 16224 bytes
+CSV,SPHINCS+-shake-192s-simple,Sign,1,2219036046,5537599287,82,354406354318,5537599.286,64000000,OK
+Sign: 354406354318 cycles, 5537599286 us (TIM2=5537599287 us, wraps=82)
+Verifying...
+Verification OK
+CSV,SPHINCS+-shake-192s-simple,Verify,1,279936572,4374010,0,279936572,4374.008,64000000,OK
+Verify: 279936572 cycles, 4374008 us (TIM2=4374010 us, wraps=0)
+Modified signature rejected: OK
+Welcome to STM32 world !
 
 
 | `sphincs-shake-256f-simple-debug` | — | — |
+
+[build] [48/48] Linking C executable nucleo-h753zi.elf
+[build] Memory region         Used Size  Region Size  %age Used
+[build]          DTCMRAM:       51264 B       128 KB     39.11%
+[build]              RAM:           0 B       256 KB      0.00%
+[build]         STACKRAM:        256 KB       256 KB    100.00%
+[build]           RAM_D2:           0 B       288 KB      0.00%
+[build]           RAM_D3:           0 B        64 KB      0.00%
+[build]          ITCMRAM:           0 B        64 KB      0.00%
+[build]            FLASH:       53348 B         2 MB      2.54%
+
+Timer check: DWT=320100 cycles, TIM2=5002 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+SPHINCS+-shake-256f-simple: key generation...
+Key generation OK
+CSV,SPHINCS+-shake-256f-simple,Keygen,1,1627869934,25435468,0,1627869934,25435.467,64000000,OK
+Keygen: 1627869934 cycles, 25435467 us (TIM2=25435468 us, wraps=0)
+Signing...
+Signing OK: 49856 bytes
+CSV,SPHINCS+-shake-256f-simple,Sign,1,2396883308,507213351,7,32461654380,507213.349,64000000,OK
+Sign: 32461654380 cycles, 507213349 us (TIM2=507213351 us, wraps=7)
+Verifying...
+Verification OK
+CSV,SPHINCS+-shake-256f-simple,Verify,1,854526674,13351980,0,854526674,13351.979,64000000,OK
+Verify: 854526674 cycles, 13351979 us (TIM2=13351980 us, wraps=0)
+Modified signature rejected: OK
+Welcome to STM32 world !
+
 | `sphincs-shake-256s-simple-debug` | — | — |
+
+[build] Memory region         Used Size  Region Size  %age Used
+[build]          DTCMRAM:       31200 B       128 KB     23.80%
+[build]              RAM:           0 B       256 KB      0.00%
+[build]         STACKRAM:        256 KB       256 KB    100.00%
+[build]           RAM_D2:           0 B       288 KB      0.00%
+[build]           RAM_D3:           0 B        64 KB      0.00%
+[build]          ITCMRAM:           0 B        64 KB      0.00%
+[build]            FLASH:       53348 B         2 MB      2.54%
+
+14:29:34:707 -> Timer check: DWT=320100 cycles, TIM2=5002 us, HAL=5 ms
+14:29:34:714 -> Core clock: 64000000 Hz
+14:29:34:715 -> CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+14:29:34:725 -> SPHINCS+-shake-256s-simple: key generation...
+14:36:20:747 -> Key generation OK
+14:36:20:748 -> CSV,SPHINCS+-shake-256s-simple,Keygen,1,290957614,407199397,6,26060761390,407199.396,64000000,OK
+14:36:20:757 -> Keygen: 26060761390 cycles, 407199396 us (TIM2=407199397 us, wraps=6)
+14:36:20:764 -> Signing...
+15:56:30:422 -> Signing OK: 29792 bytes
+15:56:30:424 -> CSV,SPHINCS+-shake-256s-simple,Sign,1,3806671428,4824208586,71,308749349444,4824208.585,64000000,OK
+15:56:30:434 -> Sign: 308749349444 cycles, 4824208585 us (TIM2=4824208586 us, wraps=71)
+15:56:30:440 -> Verifying...
+15:56:37:405 -> Verification OK
+15:56:37:406 -> CSV,SPHINCS+-shake-256s-simple,Verify,1,447004963,6984454,0,447004963,6984.452,64000000,OK
+15:56:37:415 -> Verify: 447004963 cycles, 6984452 us (TIM2=6984454 us, wraps=0)
+15:56:44:190 -> Modified signature rejected: OK
+15:56:44:192 -> Welcome to STM32 world !
 
 

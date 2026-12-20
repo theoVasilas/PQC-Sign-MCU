@@ -1,0 +1,114 @@
+Results: C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\board-results\release-O0\20261219_170449_557047
+
+[1/19] ml-dsa-44 | Release -O0
+> C:\Users\theov\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -l stlink
+> C:\Users\theov\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.EXE --preset ml-dsa-44-release -B C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\ml-dsa-44-release-O0 -DPQC_RELEASE_O0:BOOL=ON
+Release -O0 -g0 verified for 44 compilation commands.
+> C:\Users\theov\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.EXE --build C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\ml-dsa-44-release-O0 --clean-first --parallel 4
+FLASH=63812 B  DTCMRAM=7512 B  STACKRAM=262144 B  RAM=0 B  RAM_D2=0 B  RAM_D3=0 B  ITCMRAM=0 B
+Opening COM12 at 115200 baud. Close VS Code Serial Monitor.
+> C:\Users\theov\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -c port=SWD -d C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\ml-dsa-44-release-O0\nucleo-h753zi.elf -v -rst
+Timer check: DWT=320111 cycles, TIM2=5002 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+ML-DSA-44: key generation...
+Key generation OK
+CSV,ML-DSA-44,Keygen,1,12641929,197531,0,12641929,197.530,64000000,OK
+Keygen: 12641929 cycles, 197530 us (TIM2=197531 us, wraps=0)
+Signing...
+Signing OK: 2420 bytes
+CSV,ML-DSA-44,Sign,1,29525497,461336,0,29525497,461.335,64000000,OK
+Sign: 29525497 cycles, 461335 us (TIM2=461336 us, wraps=0)
+Verifying...
+Verification OK
+CSV,ML-DSA-44,Verify,1,13945606,217901,0,13945606,217.900,64000000,OK
+Verify: 13945606 cycles, 217900 us (TIM2=217901 us, wraps=0)
+Modified signature rejected: OK
+
+[2/19] ml-dsa-65 | Release -O0
+> C:\Users\theov\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -l stlink
+> C:\Users\theov\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.EXE --preset ml-dsa-65-release -B C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\ml-dsa-65-release-O0 -DPQC_RELEASE_O0:BOOL=ON
+Release -O0 -g0 verified for 44 compilation commands.
+> C:\Users\theov\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.EXE --build C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\ml-dsa-65-release-O0 --clean-first --parallel 4
+FLASH=62236 B  DTCMRAM=10512 B  STACKRAM=262144 B  RAM=0 B  RAM_D2=0 B  RAM_D3=0 B  ITCMRAM=0 B
+Opening COM12 at 115200 baud. Close VS Code Serial Monitor.
+> C:\Users\theov\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -c port=SWD -d C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\ml-dsa-65-release-O0\nucleo-h753zi.elf -v -rst
+Timer check: DWT=320114 cycles, TIM2=5002 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+ML-DSA-65: key generation...
+Key generation OK
+CSV,ML-DSA-65,Keygen,1,22054919,344609,0,22054919,344.608,64000000,OK
+Keygen: 22054919 cycles, 344608 us (TIM2=344609 us, wraps=0)
+Signing...
+Signing OK: 3309 bytes
+CSV,ML-DSA-65,Sign,1,44018783,687794,0,44018783,687.793,64000000,OK
+Sign: 44018783 cycles, 687793 us (TIM2=687794 us, wraps=0)
+Verifying...
+Verification OK
+CSV,ML-DSA-65,Verify,1,22974200,358972,0,22974200,358.971,64000000,OK
+Verify: 22974200 cycles, 358971 us (TIM2=358972 us, wraps=0)
+Modified signature rejected: OK
+
+[3/19] ml-dsa-87 | Release -O0
+> C:\Users\theov\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -l stlink
+> C:\Users\theov\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.EXE --preset ml-dsa-87-release -B C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\ml-dsa-87-release-O0 -DPQC_RELEASE_O0:BOOL=ON
+Release -O0 -g0 verified for 44 compilation commands.
+> C:\Users\theov\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.EXE --build C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\ml-dsa-87-release-O0 --clean-first --parallel 4
+FLASH=62948 B  DTCMRAM=13336 B  STACKRAM=262144 B  RAM=0 B  RAM_D2=0 B  RAM_D3=0 B  ITCMRAM=0 B
+Opening COM12 at 115200 baud. Close VS Code Serial Monitor.
+> C:\Users\theov\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -c port=SWD -d C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\ml-dsa-87-release-O0\nucleo-h753zi.elf -v -rst
+Timer check: DWT=320125 cycles, TIM2=5002 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+ML-DSA-87: key generation...
+Key generation OK
+CSV,ML-DSA-87,Keygen,1,36615946,572125,0,36615946,572.124,64000000,OK
+Keygen: 36615946 cycles, 572124 us (TIM2=572125 us, wraps=0)
+Signing...
+Signing OK: 4627 bytes
+CSV,ML-DSA-87,Sign,1,67925913,1061343,0,67925913,1061.342,64000000,OK
+Sign: 67925913 cycles, 1061342 us (TIM2=1061343 us, wraps=0)
+Verifying...
+Verification OK
+CSV,ML-DSA-87,Verify,1,38371060,599548,0,38371060,599.547,64000000,OK
+Verify: 38371060 cycles, 599547 us (TIM2=599548 us, wraps=0)
+Modified signature rejected: OK
+
+[4/19] falcon-512 | Release -O0
+> C:\Users\theov\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -l stlink
+> C:\Users\theov\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.EXE --preset falcon-512-release -B C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\falcon-512-release-O0 -DPQC_RELEASE_O0:BOOL=ON
+Release -O0 -g0 verified for 45 compilation commands.
+> C:\Users\theov\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.EXE --build C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\falcon-512-release-O0 --clean-first --parallel 4
+FLASH=129356 B  DTCMRAM=4152 B  STACKRAM=262144 B  RAM=0 B  RAM_D2=0 B  RAM_D3=0 B  ITCMRAM=0 B
+Opening COM12 at 115200 baud. Close VS Code Serial Monitor.
+> C:\Users\theov\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -c port=SWD -d C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\falcon-512-release-O0\nucleo-h753zi.elf -v -rst
+Timer check: DWT=320113 cycles, TIM2=5002 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+Falcon-512: key generation...
+Key generation OK
+CSV,Falcon-512,Keygen,1,1441447324,22522615,0,1441447324,22522.614,64000000,OK
+Keygen: 1441447324 cycles, 22522614 us (TIM2=22522615 us, wraps=0)
+Signing...
+Signing OK: 657 bytes
+CSV,Falcon-512,Sign,1,385464361,6022881,0,385464361,6022.880,64000000,OK
+Sign: 385464361 cycles, 6022880 us (TIM2=6022881 us, wraps=0)
+Verifying...
+Verification OK
+CSV,Falcon-512,Verify,1,4752237,74255,0,4752237,74.253,64000000,OK
+Verify: 4752237 cycles, 74253 us (TIM2=74255 us, wraps=0)
+Modified signature rejected: OK
+
+[5/19] falcon-1024 | Release -O0
+> C:\Users\theov\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -l stlink
+> C:\Users\theov\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.EXE --preset falcon-1024-release -B C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\falcon-1024-release-O0 -DPQC_RELEASE_O0:BOOL=ON
+Release -O0 -g0 verified for 45 compilation commands.
+> C:\Users\theov\AppData\Local\stm32cube\bundles\cmake\4.4.3+st.1\bin\cmake.EXE --build C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\falcon-1024-release-O0 --clean-first --parallel 4
+FLASH=129364 B  DTCMRAM=6784 B  STACKRAM=262144 B  RAM=0 B  RAM_D2=0 B  RAM_D3=0 B  ITCMRAM=0 B
+Opening COM12 at 115200 baud. Close VS Code Serial Monitor.
+> C:\Users\theov\AppData\Local\stm32cube\bundles\programmer\2.24.0+st.1\bin\STM32_Programmer_CLI.exe -c port=SWD -d C:\Users\theov\Documents\metaptixiako\Thesis\PQC-Sign-MCU\firmware\nucleo-h753zi\build\falcon-1024-release-O0\nucleo-h753zi.elf -v -rst
+Timer check: DWT=320119 cycles, TIM2=5002 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+Falcon-1024: key generation...

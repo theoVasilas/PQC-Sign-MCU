@@ -1,0 +1,6 @@
+Build type: Release
+-- MCU linker script: C:/Users/theov/Documents/metaptixiako/Thesis/PQC-Sign-MCU/firmware/nucleo-h753zi/platform/STM32H753xx_AXI_STACK.ld
+-- MCU signature implementation: ml-dsa-44
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/theov/Documents/metaptixiako/Thesis/PQC-Sign-MCU/firmware/nucleo-h753zi/build/ml-dsa-44-release-O0

@@ -31,6 +31,13 @@ message("Build type: " ${CMAKE_BUILD_TYPE})
 # Enable CMake support for ASM and C languages
 enable_language(C ASM)
 
+# Scripted Release measurements use a separate build directory.
+option(PQC_RELEASE_O0 "Disable compiler optimisation for Release measurements" OFF)
+if(PQC_RELEASE_O0)
+    set(CMAKE_C_FLAGS_RELEASE "-O0 -g0")
+    set(CMAKE_ASM_FLAGS_RELEASE "-O0 -g0")
+endif()
+
 # Create an executable object type
 add_executable(${CMAKE_PROJECT_NAME})
 

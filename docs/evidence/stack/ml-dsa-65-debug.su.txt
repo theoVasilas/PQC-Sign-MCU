@@ -1,9 +1,0 @@
-C:/Users/Alligator/Documents/Masters/thesis/PQC-Sign-MCU/external/PQClean/crypto_sign/ml-dsa-65/clean/sign.c:23:5:PQCLEAN_MLDSA65_CLEAN_crypto_sign_keypair	59632	static
-C:/Users/Alligator/Documents/Masters/thesis/PQC-Sign-MCU/external/PQClean/crypto_sign/ml-dsa-65/clean/sign.c:84:5:PQCLEAN_MLDSA65_CLEAN_crypto_sign_signature_ctx	78200	static
-C:/Users/Alligator/Documents/Masters/thesis/PQC-Sign-MCU/external/PQClean/crypto_sign/ml-dsa-65/clean/sign.c:215:5:PQCLEAN_MLDSA65_CLEAN_crypto_sign_ctx	48	static
-C:/Users/Alligator/Documents/Masters/thesis/PQC-Sign-MCU/external/PQClean/crypto_sign/ml-dsa-65/clean/sign.c:248:5:PQCLEAN_MLDSA65_CLEAN_crypto_sign_verify_ctx	56296	static
-C:/Users/Alligator/Documents/Masters/thesis/PQC-Sign-MCU/external/PQClean/crypto_sign/ml-dsa-65/clean/sign.c:344:5:PQCLEAN_MLDSA65_CLEAN_crypto_sign_open_ctx	48	static
-C:/Users/Alligator/Documents/Masters/thesis/PQC-Sign-MCU/external/PQClean/crypto_sign/ml-dsa-65/clean/sign.c:378:5:PQCLEAN_MLDSA65_CLEAN_crypto_sign_signature	40	static
-C:/Users/Alligator/Documents/Masters/thesis/PQC-Sign-MCU/external/PQClean/crypto_sign/ml-dsa-65/clean/sign.c:386:5:PQCLEAN_MLDSA65_CLEAN_crypto_sign	40	static
-C:/Users/Alligator/Documents/Masters/thesis/PQC-Sign-MCU/external/PQClean/crypto_sign/ml-dsa-65/clean/sign.c:394:5:PQCLEAN_MLDSA65_CLEAN_crypto_sign_verify	40	static
-C:/Users/Alligator/Documents/Masters/thesis/PQC-Sign-MCU/external/PQClean/crypto_sign/ml-dsa-65/clean/sign.c:402:5:PQCLEAN_MLDSA65_CLEAN_crypto_sign_open	40	static

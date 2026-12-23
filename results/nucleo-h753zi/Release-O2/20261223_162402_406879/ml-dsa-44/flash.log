@@ -1,0 +1,15 @@
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.24.0                  
+      -------------------------------------------------------------------
+
+ST-LINK SN  : 001F00294142501420353451
+ST-LINK FW  : V3J18M12
+Board       : NUCLEO-H753ZI
+Voltage     : 3.31V
+Error: ST-LINK error (DEV_TARGET_HELD_UNDER_RESET)
+2nd connect tentative with frequency (8MHz)
+ST-LINK SN  : 001F00294142501420353451
+ST-LINK FW  : V3J18M12
+Board       : NUCLEO-H753ZI
+Voltage     : 3.31V
+Error: ST-LINK error (DEV_TARGET_HELD_UNDER_RESET)

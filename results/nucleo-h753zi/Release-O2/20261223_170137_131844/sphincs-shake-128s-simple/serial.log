@@ -1,0 +1,16 @@
+Timer check: DWT=320053 cycles, TIM2=5001 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+SPHINCS+-shake-128s-simple: key generation...
+Key generation OK
+CSV,SPHINCS+-shake-128s-simple,Keygen,1,4188551705,199663849,2,12778486297,199663.848,64000000,OK
+Keygen: 12778486297 cycles, 199663848 us (TIM2=199663849 us, wraps=2)
+Signing...
+Signing OK: 7856 bytes
+CSV,SPHINCS+-shake-128s-simple,Sign,1,2358590098,1513247979,22,96847870610,1513247.978,64000000,OK
+Sign: 96847870610 cycles, 1513247978 us (TIM2=1513247979 us, wraps=22)
+Verifying...
+Verification OK
+CSV,SPHINCS+-shake-128s-simple,Verify,1,97840246,1528754,0,97840246,1528.753,64000000,OK
+Verify: 97840246 cycles, 1528753 us (TIM2=1528754 us, wraps=0)
+Modified signature rejected: OK

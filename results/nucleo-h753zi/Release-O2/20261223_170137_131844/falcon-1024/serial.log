@@ -1,0 +1,16 @@
+Timer check: DWT=320034 cycles, TIM2=5001 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+Falcon-1024: key generation...
+Key generation OK
+CSV,Falcon-1024,Keygen,1,712223444,11128492,0,712223444,11128.491,64000000,OK
+Keygen: 712223444 cycles, 11128491 us (TIM2=11128492 us, wraps=0)
+Signing...
+Signing OK: 1272 bytes
+CSV,Falcon-1024,Sign,1,135101722,2110964,0,135101722,2110.964,64000000,OK
+Sign: 135101722 cycles, 2110964 us (TIM2=2110964 us, wraps=0)
+Verifying...
+Verification OK
+CSV,Falcon-1024,Verify,1,2527198,39488,0,2527198,39.487,64000000,OK
+Verify: 2527198 cycles, 39487 us (TIM2=39488 us, wraps=0)
+Modified signature rejected: OK

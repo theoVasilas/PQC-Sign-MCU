@@ -7,6 +7,9 @@
 #
 # Παραδείγματα από το terminal του VS Code μέσα στο code/firmware/nucleo-h753zi
 #   python ../../scripts/run_release.py --list
+#   python ../../scripts/run_release.py --library pqcp --all --opt O2 --build-only
+#   python ../../scripts/run_release.py --library pornin --all --opt O2 --build-only
+# Χωρίς --library επιλέγεται η PQClean. Το --all αφορά την επιλεγμένη βιβλιοθήκη.
 #   python ../../scripts/run_release.py ml-dsa-44 --build-only
 #   python ../../scripts/run_release.py ml-dsa-44 --port COM12
 #   python ../../scripts/run_release.py --all --opt O2 --port COM12
@@ -119,13 +122,16 @@ class Progress:
 
 
 # Επιλογή αλγορίθμου από τα έτοιμα CMake presets
-def presets():
+def presets(library="pqclean"):
     # Φτιάχνουμε ένα λεξικό που αντιστοιχίζει το όνομα που πληκτρολογούμε
     # στο όνομα του preset. Π.χ. result["ml-dsa-44"] = "ml-dsa-44-release".
     data = json.loads((FW / "CMakePresets.json").read_text(encoding="utf-8-sig"))
     result = {}
     for preset in data["configurePresets"]:
         cache = preset.get("cacheVariables", {})
+        # Δύο βιβλιοθήκες διαθέτουν ML-DSA με το ίδιο όνομα παραλλαγής.
+        if cache.get("PQC_LIBRARY", "pqclean") != library:
+            continue
         # Παραλείπουμε τα Debug και το γενικό Release που δεν ορίζει αλγόριθμο.
         if cache.get("CMAKE_BUILD_TYPE") == "Release" and "PQC_ALGORITHM" in cache:
             result[cache["PQC_ALGORITHM"]] = preset["name"]
@@ -196,17 +202,24 @@ def run(cmd, log, timeout=300):
 
 
 # Έλεγχος του Configure πριν ξεκινήσει η μεταγλώττιση
-def check_build(directory, algorithm, opt_flag):
+def check_build(directory, algorithm, opt_flag, library="pqclean"):
     # Στο CMakeCache.txt ελέγχουμε ποια παραλλαγή και ποιο build type επέλεξε το CMake.
     cache = (directory / "CMakeCache.txt").read_text(encoding="utf-8")
-    for key, value in (("CMAKE_BUILD_TYPE", "Release"), ("PQC_ALGORITHM", algorithm)):
+    for key, value in (("CMAKE_BUILD_TYPE", "Release"), ("PQC_ALGORITHM", algorithm),
+                       ("PQC_LIBRARY", library)):
         if not re.search(rf"^{key}:\w+={re.escape(value)}$", cache, re.M):
             raise RuntimeError(f"Unexpected {key}")
 
     # Το όνομα Release από μόνο του δεν λέει ποια βελτιστοποίηση θα γίνει.
     # Διαβάζουμε τις εντολές που ετοίμασε το CMake για κάθε πηγαίο αρχείο.
     commands = json.loads((directory / "compile_commands.json").read_text(encoding="utf-8"))
-    prefix = "PQCLEAN_" + algorithm.upper().replace("-", "") + "_CLEAN_"
+    # Ελέγχουμε και την επιλογή του προσαρμογέα στο ίδιο το αρχείο του τεστ.
+    if library == "pqclean":
+        expected = "-DTEST_PREFIX=PQCLEAN_" + algorithm.upper().replace("-", "") + "_CLEAN_"
+    elif library == "pqcp":
+        expected = "-DTEST_MLDSA_NATIVE" if algorithm.startswith("ml-dsa-") else "-DTEST_SLHDSA"
+    else:
+        expected = "-DTEST_FNDSA"
     found = False
     for entry in commands:
         flags = entry["command"].split()
@@ -217,12 +230,10 @@ def check_build(directory, algorithm, opt_flag):
         if levels != [opt_flag] or "-g0" not in flags or "-DDEBUG" in flags or any(
                 flag.startswith("-flto") for flag in flags):
             raise RuntimeError(f"Unexpected Release flags in {entry['file']}: {levels}")
-        # Το TEST_PREFIX καθορίζει ποιες συναρτήσεις PQClean καλεί η pqc_test.c.
-        # Για το ml-dsa-44 περιμένουμε PQCLEAN_MLDSA44_CLEAN_.
         if Path(entry["file"]).name == "pqc_test.c":
-            found = "-DTEST_PREFIX=" + prefix in flags
+            found = expected in flags
     if not found:
-        raise RuntimeError("Missing or incorrect TEST_PREFIX in pqc_test.c")
+        raise RuntimeError(f"Missing {expected} in pqc_test.c")
 
 
 # Ανάγνωση της αναφοράς μνήμης που τυπώνει ο linker στο τέλος του build
@@ -248,6 +259,11 @@ def append_csv(path, header, rows):
         if new:
             writer.writerow(header)
         writer.writerows(rows)
+
+
+# Κρατάμε ανέπαφες τις παλιές ονομασίες για την PQClean και το --resume.
+def serial_name(library, algorithm):
+    return algorithm if library == "pqclean" else f"{library}/{algorithm}"
 
 
 # Έλεγχος μίας χρονομέτρησης που έστειλε η πλακέτα
@@ -284,7 +300,7 @@ def validate_row(line, algorithm, operation):
 
 # Με --resume διαβάζουμε μια προηγούμενη εκτέλεση. Δεν γράφουμε στον παλιό
 # φάκελο. Αν μια παραλλαγή είχε μόνο build ή μισή μέτρηση, θα τρέξει ξανά.
-def resume_results(previous, output, choices, progress, opt_flag):
+def resume_results(previous, output, choices, progress, opt_flag, library="pqclean"):
     def read_csv(name, header):
         path = previous / name
         if not path.is_file():
@@ -301,7 +317,8 @@ def resume_results(previous, output, choices, progress, opt_flag):
         raise ValueError(f"No completed board measurements in {previous}")
     completed = set()
     for name, preset in choices.items():
-        rows = [r for r in timings if r and r[0].lower().replace("sphincs+", "sphincs") == name]
+        label = serial_name(library, name)
+        rows = [r for r in timings if r and r[0].lower().replace("sphincs+", "sphincs") == label]
         if len(rows) < 3:
             continue
         # Κρατάμε μόνο πλήρη τριάδα με σωστή παραλλαγή, έκδοση και ρολόι.
@@ -317,7 +334,7 @@ def resume_results(previous, output, choices, progress, opt_flag):
             continue
         for row, operation in zip(rows, OPERATIONS):
             line = "CSV," + ",".join(row[:-1])
-            validate_row(line, name, operation)
+            validate_row(line, label, operation)
             if line not in lines or f"Signing OK: {int(row[-1])} bytes" not in lines:
                 raise ValueError(f"Serial log disagrees with CSV for {name}")
         # Αντιγράφουμε μόνο τα log και τις έγκυρες εγγραφές της παραλλαγής.
@@ -417,7 +434,9 @@ def main():
     # Το argparse μετατρέπει π.χ. το --port COM12 σε args.port = "COM12".
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("algorithms", nargs="*", help="e.g. ml-dsa-44 ml-dsa-65")
-    parser.add_argument("--all", action="store_true", help="select all 19 variants")
+    parser.add_argument("--library", choices=("pqclean", "pqcp", "pornin"), default="pqclean",
+                        help="PQClean, PQ Code Package or c-fn-dsa-alt (default: pqclean)")
+    parser.add_argument("--all", action="store_true", help="all variants of the selected library")
     parser.add_argument("--list", action="store_true", help="show available variants")
     parser.add_argument("--opt", choices=("O0", "O1", "O2", "O3", "Os"), default="O0",
                         help="Release optimisation level (default: O0)")
@@ -430,7 +449,7 @@ def main():
     args = parser.parse_args()
     # Π.χ. το O2 χρησιμοποιείται στους φακέλους και το -O2 στον έλεγχο και στο CSV.
     opt_flag = "-" + args.opt
-    choices = presets()
+    choices = presets(args.library)
     if args.list:
         print("\n".join(choices))
         return
@@ -461,13 +480,16 @@ def main():
     # 3. Δημιουργούμε νέο φάκελο με ημερομηνία και ώρα για αυτή την εκτέλεση.
     # Όλες οι επιλεγμένες παραλλαγές μοιράζονται τα δύο CSV του φακέλου.
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    output = RESULTS / f"Release-{args.opt}" / stamp
+    # Οι παλιές μετρήσεις της PQClean παραμένουν προσβάσιμες με --resume.
+    base = RESULTS if args.library == "pqclean" else RESULTS / args.library
+    output = base / f"Release-{args.opt}" / stamp
+    print("Βιβλιοθήκη:", args.library)
     output.mkdir(parents=True)
     print("Αποτελέσματα:", output, flush=True)
     progress = Progress(len(selected), args.build_only, opt_flag)
     completed = set()
     if args.resume:
-        completed = resume_results(output.parent / args.resume, output, choices, progress, opt_flag)
+        completed = resume_results(output.parent / args.resume, output, choices, progress, opt_flag, args.library)
 
     # 4. Επαναλαμβάνουμε τα παρακάτω βήματα μία φορά για κάθε παραλλαγή.
     for algorithm in selected:
@@ -476,7 +498,7 @@ def main():
         progress.begin(algorithm)
         # Το directory περιέχει τα αρχεία του build και το εκτελέσιμο .elf.
         # Το folder κρατά τα log της συγκεκριμένης παραλλαγής για αυτή τη δοκιμή.
-        directory = FW / "build" / f"{algorithm}-release-{args.opt}"
+        directory = FW / "build" / f"{choices[algorithm]}-{args.opt}"
         folder = output / algorithm
         folder.mkdir()
         elf = directory / "nucleo-h753zi.elf"
@@ -493,8 +515,8 @@ def main():
         # Πριν το build ελέγχουμε τις πραγματικές εντολές για κάθε αρχείο.
         progress.show("Configure")
         run([cmake, "--preset", choices[algorithm], "-B", str(directory),
-             f"-DPQC_RELEASE_OPT:STRING={args.opt}"], folder / "configure.log")
-        check_build(directory, algorithm, opt_flag)
+             f"-DPQC_LIBRARY:STRING={args.library}", f"-DPQC_RELEASE_OPT:STRING={args.opt}"], folder / "configure.log")
+        check_build(directory, algorithm, opt_flag, args.library)
 
         # 6. Build. Το --clean-first καθαρίζει τα προηγούμενα προϊόντα του
         # συγκεκριμένου build ώστε να ξανατρέξει ο linker και να τυπώσει μνήμη.
@@ -526,7 +548,7 @@ def main():
             progress.show("Flash")
             run(flash, folder / "flash.log", 120)
             # Η πλακέτα εκτελεί την pqc_test() και η Python διαβάζει τα αποτελέσματα.
-            rows = receive(uart, algorithm, folder / "serial.log", progress)
+            rows = receive(uart, serial_name(args.library, algorithm), folder / "serial.log", progress)
 
         # 9. Η θύρα έχει κλείσει. Προσθέτουμε τις έγκυρες μετρήσεις στο timings.csv.
         append_csv(output / "timings.csv", TIMING_HEADER, rows)

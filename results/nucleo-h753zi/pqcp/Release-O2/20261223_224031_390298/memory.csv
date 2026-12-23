@@ -1,0 +1,16 @@
+Algorithm,Preset,Optimization,FLASH_B,DTCMRAM_B,STACKRAM_B,RAM_B,RAM_D2_B,RAM_D3_B,ITCMRAM_B,ELF_SHA256
+ml-dsa-44,pqcp-ml-dsa-44-release,-O2,37748,7488,262144,0,0,0,0,a9be1cab1f9d7ac9fd6d36e540a0741863a5d7f5406b7cb204de122a541f6058
+ml-dsa-65,pqcp-ml-dsa-65-release,-O2,37780,10488,262144,0,0,0,0,09e8dd33662e4e89a7328da9f9d7871e895623040c0e2d01d7494a3ddbb3e2a4
+ml-dsa-87,pqcp-ml-dsa-87-release,-O2,37612,13312,262144,0,0,0,0,ec4370ebe44952c2c3cc639ab3a0cb2b453b7ef332c68fb0686bdbde906137aa
+slh-dsa-sha2-128f,pqcp-slh-dsa-sha2-128f-release,-O2,39012,18376,262144,0,0,0,0,a5a63c77666515cd7a29ffefb7ab39f643ceaebfb1e35db9eaa1a0a354d2b1f9
+slh-dsa-sha2-128s,pqcp-slh-dsa-sha2-128s-release,-O2,39012,9144,262144,0,0,0,0,6ef4bf45a0e51c363538a71a288fc8d1d03b1bbd9377c1c77ed5acd8ad0c81e7
+slh-dsa-sha2-192f,pqcp-slh-dsa-sha2-192f-release,-O2,39308,37000,262144,0,0,0,0,936011f030af29c67dd2a87af9312ce919246cc5f6ccdf33742677511f8c26f1
+slh-dsa-sha2-192s,pqcp-slh-dsa-sha2-192s-release,-O2,39308,17560,262144,0,0,0,0,3a8419f017c6c63abc9af1dee26f782ef0079632be9a9a4fa90e7dd199ecbd55
+slh-dsa-sha2-256f,pqcp-slh-dsa-sha2-256f-release,-O2,39308,51240,262144,0,0,0,0,71b32ae0cc094bf733ba1ecae31a7f5a23ae0952dc2a1f78b523537a295ebfd3
+slh-dsa-sha2-256s,pqcp-slh-dsa-sha2-256s-release,-O2,39308,31176,262144,0,0,0,0,a48d082eb6e7c63146f741104f53db7d9c5afa94c15cfa54b97feb517175bdef
+slh-dsa-shake-128f,pqcp-slh-dsa-shake-128f-release,-O2,30484,18376,262144,0,0,0,0,97f52dd7f52226405b7354884596be9e70c530fc487aaefd937a85e4762ed5c3
+slh-dsa-shake-128s,pqcp-slh-dsa-shake-128s-release,-O2,30484,9144,262144,0,0,0,0,3e6e147555b2aabde15899cdc44073c04217580d2bea28df9ca646c150b95190
+slh-dsa-shake-192f,pqcp-slh-dsa-shake-192f-release,-O2,30484,37000,262144,0,0,0,0,962c2e3e9e9030e58e53126623b48415b985f4892cf0800820774f0afbb56492
+slh-dsa-shake-192s,pqcp-slh-dsa-shake-192s-release,-O2,30484,17560,262144,0,0,0,0,7c22f1a891a2caf957802cc60637e0a2685929dd614c8305a31c421514a3bb8d
+slh-dsa-shake-256f,pqcp-slh-dsa-shake-256f-release,-O2,30484,51240,262144,0,0,0,0,70477b6de356225c4b9da230eff3d93b53fbf4448d33f4cd98914a7e1bf0324f
+slh-dsa-shake-256s,pqcp-slh-dsa-shake-256s-release,-O2,30484,31176,262144,0,0,0,0,7ea02322280f41bd3de01afb5527018a4041b5a902cee7b77091db1a25d05a65

@@ -53,9 +53,9 @@ add_executable(${CMAKE_PROJECT_NAME})
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
 
-# Configure the firmware memory layout and selected PQClean implementation.
+# Configure the firmware memory layout and selected signature implementation.
 include(cmake/memory_layout.cmake)
-include(cmake/pqclean.cmake)
+include(cmake/signatures.cmake)
 
 # Remove wrong libob.a library dependency when using cpp files
 list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES ob)

@@ -2,7 +2,10 @@
 #include <stdint.h>
 
 #include "main.h"
+/* Μόνο η PQClean μετονομάζει τη randombytes σε PQCLEAN_randombytes. */
+#ifdef TEST_PREFIX
 #include "randombytes.h"
+#endif
 
 extern RNG_HandleTypeDef hrng;
 
@@ -35,3 +38,11 @@ int randombytes(uint8_t *output, size_t n)
 
     return 0;
 }
+
+#ifdef TEST_FNDSA
+/* Το c-fn-dsa-alt καλεί τη sysrng σε Keygen και Sign και περιμένει 1 για επιτυχία. */
+int fndsa_sysrng(void *dst, size_t len)
+{
+    return randombytes(dst, len) == 0;
+}
+#endif

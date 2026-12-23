@@ -1,0 +1,16 @@
+Timer check: DWT=320048 cycles, TIM2=5001 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+pornin/fn-dsa-512: key generation...
+Key generation OK
+CSV,pornin/fn-dsa-512,Keygen,1,107445124,1678830,0,107445124,1678.830,64000000,OK
+Keygen: 107445124 cycles, 1678830 us (TIM2=1678830 us, wraps=0)
+Signing...
+Signing OK: 666 bytes
+CSV,pornin/fn-dsa-512,Sign,1,37624257,587880,0,37624257,587.879,64000000,OK
+Sign: 37624257 cycles, 587879 us (TIM2=587880 us, wraps=0)
+Verifying...
+Verification OK
+CSV,pornin/fn-dsa-512,Verify,1,1035444,16179,0,1035444,16.178,64000000,OK
+Verify: 1035444 cycles, 16178 us (TIM2=16179 us, wraps=0)
+Modified signature rejected: OK

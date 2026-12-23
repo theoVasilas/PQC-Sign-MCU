@@ -402,6 +402,346 @@
         "CMAKE_BUILD_TYPE": "Release",
         "PQC_ALGORITHM": "sphincs-shake-256s-simple"
       }
+    },
+    {
+      "name": "pqcp-ml-dsa-44-debug",
+      "displayName": "pqcp / ml-dsa-44 / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "ml-dsa-44"
+      }
+    },
+    {
+      "name": "pqcp-ml-dsa-44-release",
+      "displayName": "pqcp / ml-dsa-44 / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "ml-dsa-44"
+      }
+    },
+    {
+      "name": "pqcp-ml-dsa-65-debug",
+      "displayName": "pqcp / ml-dsa-65 / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "ml-dsa-65"
+      }
+    },
+    {
+      "name": "pqcp-ml-dsa-65-release",
+      "displayName": "pqcp / ml-dsa-65 / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "ml-dsa-65"
+      }
+    },
+    {
+      "name": "pqcp-ml-dsa-87-debug",
+      "displayName": "pqcp / ml-dsa-87 / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "ml-dsa-87"
+      }
+    },
+    {
+      "name": "pqcp-ml-dsa-87-release",
+      "displayName": "pqcp / ml-dsa-87 / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "ml-dsa-87"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-128f-debug",
+      "displayName": "pqcp / slh-dsa-sha2-128f / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-128f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-128f-release",
+      "displayName": "pqcp / slh-dsa-sha2-128f / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-128f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-128s-debug",
+      "displayName": "pqcp / slh-dsa-sha2-128s / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-128s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-128s-release",
+      "displayName": "pqcp / slh-dsa-sha2-128s / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-128s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-192f-debug",
+      "displayName": "pqcp / slh-dsa-sha2-192f / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-192f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-192f-release",
+      "displayName": "pqcp / slh-dsa-sha2-192f / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-192f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-192s-debug",
+      "displayName": "pqcp / slh-dsa-sha2-192s / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-192s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-192s-release",
+      "displayName": "pqcp / slh-dsa-sha2-192s / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-192s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-256f-debug",
+      "displayName": "pqcp / slh-dsa-sha2-256f / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-256f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-256f-release",
+      "displayName": "pqcp / slh-dsa-sha2-256f / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-256f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-256s-debug",
+      "displayName": "pqcp / slh-dsa-sha2-256s / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-256s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-256s-release",
+      "displayName": "pqcp / slh-dsa-sha2-256s / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-sha2-256s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-128f-debug",
+      "displayName": "pqcp / slh-dsa-shake-128f / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-128f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-128f-release",
+      "displayName": "pqcp / slh-dsa-shake-128f / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-128f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-128s-debug",
+      "displayName": "pqcp / slh-dsa-shake-128s / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-128s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-128s-release",
+      "displayName": "pqcp / slh-dsa-shake-128s / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-128s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-192f-debug",
+      "displayName": "pqcp / slh-dsa-shake-192f / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-192f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-192f-release",
+      "displayName": "pqcp / slh-dsa-shake-192f / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-192f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-192s-debug",
+      "displayName": "pqcp / slh-dsa-shake-192s / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-192s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-192s-release",
+      "displayName": "pqcp / slh-dsa-shake-192s / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-192s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-256f-debug",
+      "displayName": "pqcp / slh-dsa-shake-256f / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-256f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-256f-release",
+      "displayName": "pqcp / slh-dsa-shake-256f / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-256f"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-256s-debug",
+      "displayName": "pqcp / slh-dsa-shake-256s / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-256s"
+      }
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-256s-release",
+      "displayName": "pqcp / slh-dsa-shake-256s / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pqcp",
+        "PQC_ALGORITHM": "slh-dsa-shake-256s"
+      }
+    },
+    {
+      "name": "pornin-fn-dsa-512-debug",
+      "displayName": "pornin / fn-dsa-512 / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pornin",
+        "PQC_ALGORITHM": "fn-dsa-512"
+      }
+    },
+    {
+      "name": "pornin-fn-dsa-512-release",
+      "displayName": "pornin / fn-dsa-512 / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pornin",
+        "PQC_ALGORITHM": "fn-dsa-512"
+      }
+    },
+    {
+      "name": "pornin-fn-dsa-1024-debug",
+      "displayName": "pornin / fn-dsa-1024 / Debug",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PQC_LIBRARY": "pornin",
+        "PQC_ALGORITHM": "fn-dsa-1024"
+      }
+    },
+    {
+      "name": "pornin-fn-dsa-1024-release",
+      "displayName": "pornin / fn-dsa-1024 / Release",
+      "inherits": "default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PQC_LIBRARY": "pornin",
+        "PQC_ALGORITHM": "fn-dsa-1024"
+      }
     }
   ],
   "buildPresets": [
@@ -602,6 +942,176 @@
       "name": "sphincs-shake-256s-simple-release",
       "displayName": "SPHINCS+-shake-256s-simple / Release",
       "configurePreset": "sphincs-shake-256s-simple-release"
+    },
+    {
+      "name": "pqcp-ml-dsa-44-debug",
+      "displayName": "pqcp / ml-dsa-44 / Debug",
+      "configurePreset": "pqcp-ml-dsa-44-debug"
+    },
+    {
+      "name": "pqcp-ml-dsa-44-release",
+      "displayName": "pqcp / ml-dsa-44 / Release",
+      "configurePreset": "pqcp-ml-dsa-44-release"
+    },
+    {
+      "name": "pqcp-ml-dsa-65-debug",
+      "displayName": "pqcp / ml-dsa-65 / Debug",
+      "configurePreset": "pqcp-ml-dsa-65-debug"
+    },
+    {
+      "name": "pqcp-ml-dsa-65-release",
+      "displayName": "pqcp / ml-dsa-65 / Release",
+      "configurePreset": "pqcp-ml-dsa-65-release"
+    },
+    {
+      "name": "pqcp-ml-dsa-87-debug",
+      "displayName": "pqcp / ml-dsa-87 / Debug",
+      "configurePreset": "pqcp-ml-dsa-87-debug"
+    },
+    {
+      "name": "pqcp-ml-dsa-87-release",
+      "displayName": "pqcp / ml-dsa-87 / Release",
+      "configurePreset": "pqcp-ml-dsa-87-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-128f-debug",
+      "displayName": "pqcp / slh-dsa-sha2-128f / Debug",
+      "configurePreset": "pqcp-slh-dsa-sha2-128f-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-128f-release",
+      "displayName": "pqcp / slh-dsa-sha2-128f / Release",
+      "configurePreset": "pqcp-slh-dsa-sha2-128f-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-128s-debug",
+      "displayName": "pqcp / slh-dsa-sha2-128s / Debug",
+      "configurePreset": "pqcp-slh-dsa-sha2-128s-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-128s-release",
+      "displayName": "pqcp / slh-dsa-sha2-128s / Release",
+      "configurePreset": "pqcp-slh-dsa-sha2-128s-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-192f-debug",
+      "displayName": "pqcp / slh-dsa-sha2-192f / Debug",
+      "configurePreset": "pqcp-slh-dsa-sha2-192f-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-192f-release",
+      "displayName": "pqcp / slh-dsa-sha2-192f / Release",
+      "configurePreset": "pqcp-slh-dsa-sha2-192f-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-192s-debug",
+      "displayName": "pqcp / slh-dsa-sha2-192s / Debug",
+      "configurePreset": "pqcp-slh-dsa-sha2-192s-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-192s-release",
+      "displayName": "pqcp / slh-dsa-sha2-192s / Release",
+      "configurePreset": "pqcp-slh-dsa-sha2-192s-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-256f-debug",
+      "displayName": "pqcp / slh-dsa-sha2-256f / Debug",
+      "configurePreset": "pqcp-slh-dsa-sha2-256f-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-256f-release",
+      "displayName": "pqcp / slh-dsa-sha2-256f / Release",
+      "configurePreset": "pqcp-slh-dsa-sha2-256f-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-256s-debug",
+      "displayName": "pqcp / slh-dsa-sha2-256s / Debug",
+      "configurePreset": "pqcp-slh-dsa-sha2-256s-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-sha2-256s-release",
+      "displayName": "pqcp / slh-dsa-sha2-256s / Release",
+      "configurePreset": "pqcp-slh-dsa-sha2-256s-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-128f-debug",
+      "displayName": "pqcp / slh-dsa-shake-128f / Debug",
+      "configurePreset": "pqcp-slh-dsa-shake-128f-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-128f-release",
+      "displayName": "pqcp / slh-dsa-shake-128f / Release",
+      "configurePreset": "pqcp-slh-dsa-shake-128f-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-128s-debug",
+      "displayName": "pqcp / slh-dsa-shake-128s / Debug",
+      "configurePreset": "pqcp-slh-dsa-shake-128s-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-128s-release",
+      "displayName": "pqcp / slh-dsa-shake-128s / Release",
+      "configurePreset": "pqcp-slh-dsa-shake-128s-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-192f-debug",
+      "displayName": "pqcp / slh-dsa-shake-192f / Debug",
+      "configurePreset": "pqcp-slh-dsa-shake-192f-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-192f-release",
+      "displayName": "pqcp / slh-dsa-shake-192f / Release",
+      "configurePreset": "pqcp-slh-dsa-shake-192f-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-192s-debug",
+      "displayName": "pqcp / slh-dsa-shake-192s / Debug",
+      "configurePreset": "pqcp-slh-dsa-shake-192s-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-192s-release",
+      "displayName": "pqcp / slh-dsa-shake-192s / Release",
+      "configurePreset": "pqcp-slh-dsa-shake-192s-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-256f-debug",
+      "displayName": "pqcp / slh-dsa-shake-256f / Debug",
+      "configurePreset": "pqcp-slh-dsa-shake-256f-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-256f-release",
+      "displayName": "pqcp / slh-dsa-shake-256f / Release",
+      "configurePreset": "pqcp-slh-dsa-shake-256f-release"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-256s-debug",
+      "displayName": "pqcp / slh-dsa-shake-256s / Debug",
+      "configurePreset": "pqcp-slh-dsa-shake-256s-debug"
+    },
+    {
+      "name": "pqcp-slh-dsa-shake-256s-release",
+      "displayName": "pqcp / slh-dsa-shake-256s / Release",
+      "configurePreset": "pqcp-slh-dsa-shake-256s-release"
+    },
+    {
+      "name": "pornin-fn-dsa-512-debug",
+      "displayName": "pornin / fn-dsa-512 / Debug",
+      "configurePreset": "pornin-fn-dsa-512-debug"
+    },
+    {
+      "name": "pornin-fn-dsa-512-release",
+      "displayName": "pornin / fn-dsa-512 / Release",
+      "configurePreset": "pornin-fn-dsa-512-release"
+    },
+    {
+      "name": "pornin-fn-dsa-1024-debug",
+      "displayName": "pornin / fn-dsa-1024 / Debug",
+      "configurePreset": "pornin-fn-dsa-1024-debug"
+    },
+    {
+      "name": "pornin-fn-dsa-1024-release",
+      "displayName": "pornin / fn-dsa-1024 / Release",
+      "configurePreset": "pornin-fn-dsa-1024-release"
     }
   ]
 }

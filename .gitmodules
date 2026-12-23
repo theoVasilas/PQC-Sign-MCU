@@ -7,3 +7,6 @@
 [submodule "c-fn-dsa-alt"]
 	path = external/pornin/c-fn-dsa-alt
 	url = https://github.com/pornin/c-fn-dsa-alt.git
+[submodule "PQClean"]
+	path = external/PQClean
+	url = https://github.com/PQClean/PQClean.git

@@ -15,7 +15,6 @@ set(PQC_SUPPORTED_ALGORITHMS
     sphincs-shake-192f-simple sphincs-shake-192s-simple
     sphincs-shake-256f-simple sphincs-shake-256s-simple
 )
-set(PQC_ALGORITHM "ml-dsa-44" CACHE STRING "PQClean implementation for this firmware")
 set_property(CACHE PQC_ALGORITHM PROPERTY STRINGS ${PQC_SUPPORTED_ALGORITHMS})
 
 if(NOT PQC_ALGORITHM IN_LIST PQC_SUPPORTED_ALGORITHMS)
@@ -65,16 +64,12 @@ endforeach()
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${PQC_ALGORITHM_SOURCES}
     "${PQC_HASH_SOURCE}"
-    Core/Src/randombytes_stm32.c
-    Core/Src/pqc_test.c
-    Core/Src/pqc_timer.c
 )
 
 # Header search directories; randombytes is provided by STM32 hardware RNG.
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     "${PQC_ALGORITHM_DIR}"
     "${PQCLEAN_DIR}/common"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../../common"
 )
 
 # Add project symbols (macros)

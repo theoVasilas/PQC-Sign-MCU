@@ -53,6 +53,8 @@ add_executable(${CMAKE_PROJECT_NAME})
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
 
+target_sources(${CMAKE_PROJECT_NAME} PRIVATE Core/Src/udp_lab_ethernet_connection.c)
+
 # Configure the firmware memory layout and selected signature implementation.
 include(cmake/memory_layout.cmake)
 include(cmake/signatures.cmake)

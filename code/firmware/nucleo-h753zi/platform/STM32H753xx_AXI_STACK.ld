@@ -257,6 +257,24 @@ SECTIONS
   ASSERT(ADDR(.stack) + SIZEOF(.stack) == _estack, "Stack section and initial SP disagree")
 
 
+  /* Ethernet DMA uses D2 SRAM1. Leave 0x30004000..0x30007fff for the
+     lwIP heap (LWIP_RAM_HEAP_POINTER in lwipopts.h). */
+  .eth_descriptors (NOLOAD) : ALIGN(32)
+  {
+    KEEP(*(.RxDescripSection))
+    . = ALIGN(32);
+    KEEP(*(.TxDescripSection))
+  } >RAM_D2
+  ASSERT(ADDR(.eth_descriptors) + SIZEOF(.eth_descriptors) <= 0x30004000,
+         "Ethernet descriptors overlap lwIP heap")
+
+  .eth_rx_pool 0x30008000 (NOLOAD) :
+  {
+    KEEP(*(.Rx_PoolSection))
+  } >RAM_D2
+  ASSERT(ADDR(.eth_rx_pool) + SIZEOF(.eth_rx_pool) <= 0x30020000,
+         "Ethernet RX pool exceeds D2 SRAM1")
+
   /* Remove information from the standard libraries */
   /DISCARD/ :
   {

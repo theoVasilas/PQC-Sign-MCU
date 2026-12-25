@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "pqc_test.h"
+#include "udp_lab_ethernet_connection.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -92,6 +93,7 @@ int main(void)
   SystemClock_Config();
 
   /* USER CODE BEGIN SysInit */
+  __HAL_RCC_D2SRAM1_CLK_ENABLE();
 
   /* USER CODE END SysInit */
 
@@ -133,6 +135,7 @@ int main(void)
   BSP_LED_On(LED_YELLOW);
   BSP_LED_On(LED_RED);
 
+  udp_lab_ethernet_connection_start();
   /* USER CODE END BSP */
 
   /* Infinite loop */
@@ -155,6 +158,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    MX_LWIP_Process();
   }
   /* USER CODE END 3 */
 }

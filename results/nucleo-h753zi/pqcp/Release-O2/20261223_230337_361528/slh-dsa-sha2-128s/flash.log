@@ -1,0 +1,56 @@
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.24.0                  
+      -------------------------------------------------------------------
+
+ST-LINK SN  : 001F00294142501420353451
+ST-LINK FW  : V3J18M12
+Board       : NUCLEO-H753ZI
+Voltage     : 3.31V
+SWD freq    : 8000 KHz
+Connect mode: Normal
+Reset mode  : Software reset
+Device ID   : 0x450
+Revision ID : Rev V
+Device name : STM32H7xx
+NVM size    : 2 MBytes
+Device type : MCU
+Device CPU  : Cortex-M7
+BL Version  : 0x92
+
+
+
+Opening and parsing file: nucleo-h753zi.elf
+
+
+Memory Programming ...
+  File          : nucleo-h753zi.elf
+  Size          : 38.098 KB (39012 B) 
+  Address       : 0x08000000
+
+
+Erasing memory corresponding to segment 0:
+Erasing internal memory sector 0
+Download in Progress:
+北北北北北北北北北北北北北北北北北北北北北北北北北 0%圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹 100%
+
+File download complete
+Time elapsed during download operation: 00:00:01.076
+
+
+
+Verifying...
+
+
+Read progress:
+北北北北北北北北北北北北北北北北北北北北北北北北北 50%圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹圹 100%
+
+Time elapsed during verifying operation: 00:00:00.128
+
+
+Download verified successfully
+
+
+
+MCU Reset
+
+Software reset is performed

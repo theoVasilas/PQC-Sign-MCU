@@ -1,0 +1,6 @@
+Build type: Release
+-- MCU linker script: C:/Users/theov/Documents/metaptixiako/Thesis/PQC-Sign-MCU/code/firmware/nucleo-h753zi/platform/STM32H753xx_AXI_STACK.ld
+-- Signature benchmark: pqcp / slh-dsa-sha2-128s
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/theov/Documents/metaptixiako/Thesis/PQC-Sign-MCU/code/firmware/nucleo-h753zi/build/pqcp-slh-dsa-sha2-128s-release-O2

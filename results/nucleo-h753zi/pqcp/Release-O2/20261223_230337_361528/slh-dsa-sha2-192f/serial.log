@@ -1,0 +1,16 @@
+Timer check: DWT=320050 cycles, TIM2=5001 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+pqcp/slh-dsa-sha2-192f: key generation...
+Key generation OK
+CSV,pqcp/slh-dsa-sha2-192f,Keygen,1,37606537,587603,0,37606537,587.602,64000000,OK
+Keygen: 37606537 cycles, 587602 us (TIM2=587603 us, wraps=0)
+Signing...
+Signing OK: 35664 bytes
+CSV,pqcp/slh-dsa-sha2-192f,Sign,1,1124315243,17567426,0,1124315243,17567.425,64000000,OK
+Sign: 1124315243 cycles, 17567425 us (TIM2=17567426 us, wraps=0)
+Verifying...
+Verification OK
+CSV,pqcp/slh-dsa-sha2-192f,Verify,1,61551548,961743,0,61551548,961.742,64000000,OK
+Verify: 61551548 cycles, 961742 us (TIM2=961743 us, wraps=0)
+Modified signature rejected: OK

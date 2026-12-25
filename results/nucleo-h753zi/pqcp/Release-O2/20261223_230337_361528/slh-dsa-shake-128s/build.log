@@ -1,0 +1,51 @@
+[1/2] Cleaning additional files...
+[2/2] Cleaning all built files...
+Cleaning... 40 files.
+[1/40] Building C object CMakeFiles/nucleo-h753zi.dir/Core/Src/stm32h7xx_it.c.obj
+[2/40] Building C object CMakeFiles/nucleo-h753zi.dir/Core/Src/syscalls.c.obj
+[3/40] Building C object CMakeFiles/nucleo-h753zi.dir/Core/Src/main.c.obj
+[4/40] Building C object CMakeFiles/nucleo-h753zi.dir/Core/Src/stm32h7xx_hal_msp.c.obj
+[5/40] Building ASM object CMakeFiles/nucleo-h753zi.dir/startup_stm32h753xx.s.obj
+[6/40] Building C object CMakeFiles/nucleo-h753zi.dir/platform/sysmem_pqc.c.obj
+[7/40] Building C object CMakeFiles/nucleo-h753zi.dir/Core/Src/randombytes_stm32.c.obj
+[8/40] Building C object CMakeFiles/nucleo-h753zi.dir/Core/Src/pqc_test.c.obj
+[9/40] Building C object CMakeFiles/nucleo-h753zi.dir/Core/Src/pqc_timer.c.obj
+[10/40] Building C object CMakeFiles/nucleo-h753zi.dir/ca88f10d391bafa4e3a6b7d724d6c0d8/external/pq-code-package/slhdsa-c/slh_shake.c.obj
+[11/40] Building C object CMakeFiles/nucleo-h753zi.dir/ca88f10d391bafa4e3a6b7d724d6c0d8/external/pq-code-package/slhdsa-c/sha3_api.c.obj
+[12/40] Building C object CMakeFiles/nucleo-h753zi.dir/ca88f10d391bafa4e3a6b7d724d6c0d8/external/pq-code-package/slhdsa-c/slh_dsa.c.obj
+[13/40] Building C object CMakeFiles/nucleo-h753zi.dir/ca88f10d391bafa4e3a6b7d724d6c0d8/external/pq-code-package/slhdsa-c/sha3_f1600.c.obj
+[14/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32h7xx.c.obj
+[15/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.c.obj
+[16/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash.c.obj
+[17/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc.c.obj
+[18/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_flash_ex.c.obj
+[19/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_hsem.c.obj
+[20/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c.obj
+[21/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rcc_ex.c.obj
+[22/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr.c.obj
+[23/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_mdma.c.obj
+[24/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c.obj
+[25/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c.obj
+[26/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c.obj
+[27/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c.obj
+[28/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c_ex.c.obj
+[29/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c.obj
+[30/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rng.c.obj
+[31/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rng_ex.c.obj
+[32/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim.c.obj
+[33/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_tim_ex.c.obj
+[34/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_usart.c.obj
+[35/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_usart_ex.c.obj
+[36/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c.obj
+[37/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c.obj
+[38/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c.obj
+[39/40] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c.obj
+[40/40] Linking C executable nucleo-h753zi.elf
+Memory region         Used Size  Region Size  %age Used
+         DTCMRAM:        9144 B       128 KB      6.98%
+             RAM:           0 B       256 KB      0.00%
+        STACKRAM:        256 KB       256 KB    100.00%
+          RAM_D2:           0 B       288 KB      0.00%
+          RAM_D3:           0 B        64 KB      0.00%
+         ITCMRAM:           0 B        64 KB      0.00%
+           FLASH:       30484 B         2 MB      1.45%

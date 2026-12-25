@@ -1,0 +1,8 @@
+Timer check: DWT=320052 cycles, TIM2=5001 us, HAL=5 ms
+Core clock: 64000000 Hz
+CSV,Algorithm,Operation,Iteration,DWT_Raw_Cycles,TIM2_us,Wraps,Total_Cycles,Time_ms,Core_Hz,Status
+pqcp/slh-dsa-shake-128s: key generation...
+Key generation OK
+CSV,pqcp/slh-dsa-shake-128s,Keygen,1,3708621851,192164945,2,12298556443,192164.944,64000000,OK
+Keygen: 12298556443 cycles, 192164944 us (TIM2=192164945 us, wraps=2)
+Signing...
